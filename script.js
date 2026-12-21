@@ -1,359 +1,43 @@
+const cases = [
+{title:"The Missing Blue Diamond",type:"THEFT",location:"Blackwood Mansion",story:"During a storm and a brief power outage, the famous Blue Diamond vanished from a locked display room. The window was found broken, but the room's dust and scattered glass tell a different story. Four people were inside the mansion.",objective:"Find the person who stole the diamond.",image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1400&q=85",solution:"Daniel — the business partner",truth:"Daniel staged the broken window to make the theft look like a break-in. The glass was scattered outward, and the letter revealed his urgent debts. James saw him near the display room before the blackout.",suspects:[["Sarah","Housekeeper","I was in the kitchen. I heard glass break, but I did not leave the pantry.","https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80"],["James","Butler","I was serving drinks. I saw Daniel near the hallway shortly before the lights failed.","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"],["Emily","Owner's daughter","I was upstairs. My father and I argued, but I would never take the diamond.","https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"],["Daniel","Business partner","I was in the garden at 10:15. I never entered the diamond room.","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"]],clues:[["Broken window","Glass fragments lie mostly outside the frame. The window may have been broken from inside.","https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=700&q=80"],["Black glove","A black leather glove is tucked behind the display desk. Its initials are D.B.","https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80"],["Secret letter","A letter mentions an overdue debt and demands payment before the end of the month.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Stopped clock","The clock stopped at 10:15, the exact minute the power failed.","https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=700&q=80"],["Garden footprints","Wet footprints lead from the garden door toward the diamond room, not away from it.","https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80"]]},
+{title:"Murder at the Grand Hotel",type:"MURDER",location:"The Grand Aurelia Hotel",story:"Hotel owner Victor Hale was found dead in his private suite after a charity gala. The suite door was locked, and the guests insist they never went upstairs. Four people had a reason to meet him that evening.",objective:"Identify who caused Victor Hale's death.",image:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85",solution:"Clara — the hotel manager",truth:"Clara knew the staff access route and used it to enter the suite unseen. The service lift log places her on the private floor, while her claim that she stayed at reception is contradicted by the signed maintenance sheet.",suspects:[["Clara","Hotel manager","I stayed at reception all evening. I never went to the private floor.","https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=200&q=80"],["Ethan","Head chef","I was in the kitchen preparing the late supper. Ask my staff.","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"],["Nora","Victor's niece","We argued about the family business, but I left before the speeches ended.","https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"],["Miles","Security chief","I checked the lobby cameras. The private corridor camera was under maintenance.","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"]],clues:[["Service lift log","A staff key opened the private-floor lift during the gala. The key was assigned to Clara.","https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=700&q=80"],["Torn event pass","A torn staff pass was found beside the suite door. Its printed name begins with C.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Reception ledger","The reception ledger has no manager signature for a twenty-minute period.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Maintenance note","A handwritten note says the corridor camera was working normally that evening.","https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=700&q=80"],["Witness statement","A porter saw Clara leave the staff lift carrying a folder shortly after the alarm.","https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80"]]},
+{title:"The Last Train",type:"DISAPPEARANCE",location:"Northbound Night Express",story:"A famous journalist vanished during an overnight train journey. His compartment was locked from the inside, his suitcase remained untouched, and the train never stopped between stations. Four passengers remember seeing him.",objective:"Discover who arranged the journalist's disappearance.",image:"https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1400&q=85",solution:"Oliver — the private investigator",truth:"Oliver was hired to protect the journalist but secretly arranged a switch at the service carriage. The duplicate ticket and his altered route notes expose the plan.",suspects:[["Oliver","Private investigator","I was hired to keep him safe. I stayed in my own compartment.","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"],["Maya","Travel writer","I was asleep. I only spoke to him at dinner.","https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"],["Peter","Train conductor","I checked tickets throughout the train. Nothing unusual happened.","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"],["Iris","Passenger","I heard someone using the service door, but I could not see who.","https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"]],clues:[["Duplicate ticket","Two tickets share the same seat number but have different passenger names.","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80"],["Route notes","A route map has the service carriage marked in pencil by Oliver.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Unopened suitcase","The journalist's suitcase is still locked and contains no travel clothes.","https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80"],["Service door","Fresh marks appear around the service-carriage lock.","https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=700&q=80"],["Conductor's note","The conductor recorded a manual route change requested by the investigator.","https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=700&q=80"]]},
+{title:"The Hospital Secret",type:"SABOTAGE",location:"St. Catherine Medical Centre",story:"A confidential research file disappeared from a locked hospital archive. The alarm was active, and no forced entry was recorded. The night team each had access to the archive.",objective:"Find who removed the confidential file.",image:"https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1400&q=85",solution:"Dr. Rowan — the research director",truth:"Dr. Rowan used a duplicate archive card and changed the access record. The printer queue shows the file was copied from the director's office after he claimed to have gone home.",suspects:[["Dr. Rowan","Research director","I left before midnight. I did not access the archive again.","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"],["Nina","Nurse","I was on the ward. I never enter the research archive.","https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=200&q=80"],["Leo","IT technician","I was fixing a computer on the second floor.","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"],["Grace","Administrator","I locked the front office and went home at ten.","https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"]],clues:[["Archive access log","A duplicate card opened the archive using the director's authorization code.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Printer queue","A confidential document was printed from the director's office after midnight.","https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80"],["Spare key envelope","The envelope for the duplicate archive card has been opened recently.","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80"],["Security monitor","The corridor camera shows a figure with the director's coat near the archive.","https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=700&q=80"],["Research draft","A draft of the missing file was found in Rowan's desk drawer.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"]]},
+{title:"The Mansion Murder",type:"MURDER",location:"Ashford Estate",story:"During a family gathering, estate owner Henry Ashford was found dead in the library. A storm trapped everyone inside. Four relatives and staff members give conflicting accounts of the evening.",objective:"Identify who is responsible for Henry's death.",image:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1400&q=85",solution:"Beatrice — the family solicitor",truth:"Beatrice claimed she was reviewing papers in the drawing room, but the library's private document was signed in her handwriting. A witness heard her arguing with Henry about a changed will.",suspects:[["Beatrice","Family solicitor","I was reviewing the estate papers in the drawing room.","https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"],["Thomas","Nephew","I was outside on the terrace before the storm became worse.","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"],["Martha","Housekeeper","I was preparing the guest rooms. I heard raised voices.","https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80"],["Julian","Family doctor","I arrived after the gathering had begun. I stayed in the sitting room.","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"]],clues:[["Revised will","A new page in the will changes the inheritance and bears a solicitor's initials.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Library key","The library key was found in a folder belonging to Beatrice.","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80"],["Wet footprints","Footprints lead from the library toward the solicitor's study.","https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80"],["Witness note","A guest heard Beatrice arguing with Henry about the new will.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Torn legal seal","A broken seal from the will packet was found beneath the library desk.","https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80"]]},
+{title:"The Missing Millionaire",type:"KIDNAPPING",location:"Ravenscourt Penthouse",story:"Business magnate Adrian Cole vanished from his penthouse. No ransom note has arrived, but a large transfer was made from his private account. His assistant, driver, business partner, and neighbour all have pieces of the story.",objective:"Find who arranged Adrian's disappearance.",image:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1400&q=85",solution:"Victor — the business partner",truth:"Victor arranged the disappearance to gain control of a pending company vote. The bank transfer went to a shell company connected to him, and the elevator record contradicts his alibi.",suspects:[["Victor","Business partner","I was at a board dinner. I had no reason to visit Adrian.","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"],["Ella","Personal assistant","I left the office at six and sent him his usual schedule.","https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"],["Sam","Private driver","I waited downstairs, but he never came out.","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"],["Ruth","Neighbour","I heard the lift stop on his floor late at night.","https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80"]],clues:[["Bank transfer","A large payment was sent to a company registered to Victor's business address.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Elevator record","The lift stopped at Adrian's floor while Victor claimed to be across town.","https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=700&q=80"],["Unsent message","A draft message says Adrian planned to cancel the partnership.","https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80"],["Parking receipt","A car linked to Victor entered the private garage late that evening.","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80"],["Building keycard","A guest keycard was used on the penthouse level and later returned to Victor's office.","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80"]]},
+{title:"Death at the Birthday Party",type:"MURDER",location:"The Bellamy Family Home",story:"During a lavish birthday party, host Evelyn Bellamy was found dead in her conservatory. The guests had all been invited to celebrate, but old family rivalries surfaced before the evening ended.",objective:"Work out which guest is responsible.",image:"https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85",solution:"Mason — Evelyn's nephew",truth:"Mason altered the party schedule to create a gap when no one would notice him leaving the dining room. The guestbook and a photograph place him near the conservatory despite his denial.",suspects:[["Mason","Nephew","I was with the guests when the cake arrived. I never went outside.","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"],["Olivia","Best friend","We had a disagreement, but I stayed with the musicians.","https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"],["Diana","Event planner","I was checking the decorations and the dinner schedule.","https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"],["Felix","Photographer","I was taking pictures all night. My camera has the timeline.","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"]],clues:[["Party schedule","A handwritten change creates an unexplained gap in the timeline.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Photo timestamp","A photograph places Mason near the conservatory at the time he claimed to be indoors.","https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80"],["Guestbook","Mason signed the guestbook twice, with two different times.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Garden door","The conservatory door was opened from the inside shortly before the discovery.","https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80"],["Missing camera card","The photographer's spare memory card was found in Mason's coat pocket.","https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80"]]},
+{title:"The Locked Office",type:"THEFT",location:"Meridian Financial Tower",story:"A confidential contract disappeared from a locked executive office on the thirty-second floor. No window was open and the electronic lock recorded only three entries. The company's future may depend on finding the document.",objective:"Find who stole the contract.",image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",solution:"Priya — the executive assistant",truth:"Priya used the scheduled cleaning access to enter the office and remove the contract. The printer record shows she printed a copy, and the calendar proves she knew the room would be empty.",suspects:[["Priya","Executive assistant","I was organising the board meeting and did not enter the office.","https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"],["Noah","IT manager","I was in the server room checking the network.","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"],["Ava","Legal counsel","I reviewed the contract earlier, but I left it on the desk.","https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"],["George","Security guard","I watched the lobby cameras. No visitors came upstairs.","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"]],clues:[["Access record","The office was opened with a scheduled staff access code.","https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=700&q=80"],["Printer history","A copy of the missing contract was printed from the assistant's workstation.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Calendar entry","Priya knew the executive would be away during the access window.","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80"],["Desk photograph","A photo taken after the meeting shows the contract was still on the desk.","https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80"],["Paper fibre","A torn corner in the recycling bin matches the missing contract folder.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"]]},
+{title:"The Last Phone Call",type:"BLACKMAIL",location:"Westbridge Radio Station",story:"A radio host received a threatening call shortly before going off air. The next morning, an unreleased recording was missing from the station archive. Four colleagues had access to the studio and its recordings.",objective:"Discover who took the recording and why.",image:"https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1400&q=85",solution:"Ben — the sound engineer",truth:"Ben copied the recording using the studio's backup console. The console activity log and his edited audio file prove he accessed the archive after claiming the studio was locked.",suspects:[["Ben","Sound engineer","I shut down the studio after the show. I did not copy any files.","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"],["Tara","Producer","I was in the editing suite finishing tomorrow's programme.","https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"],["Milo","Radio host","The call frightened me, but I do not know who made it.","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"],["June","Intern","I was delivering scripts. I never touched the equipment.","https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"]],clues:[["Console activity","The backup console was used after the broadcast ended.","https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=80"],["Edited audio","A copy of the missing recording contains a distinctive engineer's edit marker.","https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=80"],["Call transcript","The threatening caller used a phrase found in an internal engineering memo.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Archive key","The archive key was signed out under Ben's name.","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80"],["Studio clock","The studio clock was reset after the console log was recorded.","https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&w=700&q=80"]]},
+{title:"Room 13",type:"MYSTERIOUS DEATH",location:"The Lantern Inn",story:"A guest was found dead in Room 13, a room the hotel claims does not exist. The guest register has a blank page, and the night staff insist the corridor ends at Room 12. Four people know more than they admit.",objective:"Reveal who concealed the truth about Room 13.",image:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85",solution:"Edith — the night receptionist",truth:"Edith kept Room 13 off the public register and used a private booking ledger. She had arranged the guest's secret stay and concealed the room after the death was discovered.",suspects:[["Edith","Night receptionist","There are only twelve rooms on that floor. I checked the register.","https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"],["Caleb","Maintenance worker","I repaired a wall panel near the end of the corridor.","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"],["Sophie","Guest","I heard a door close, but I thought it was the stairwell.","https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"],["Arthur","Hotel owner","I bought this building years ago. I know every room.","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"]],clues:[["Hidden corridor plan","An old floor plan shows a thirteenth room behind a movable panel.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Private ledger","A separate booking ledger lists a guest in Room 13 under Edith's initials.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Fresh wall marks","The panel concealing the room has been moved recently.","https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=700&q=80"],["Master key","The master key was last signed out by the night receptionist.","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80"],["Guest note","A note asks the receptionist to keep the room off the public register.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"]]},
+{title:"The Wedding Night",type:"MURDER",location:"Rosewood Wedding Hall",story:"On the night of a celebrated wedding, the bride's uncle was found dead in a private lounge. The reception continued for several minutes before anyone noticed he was missing. Four members of the wedding party were questioned.",objective:"Identify who is responsible for the uncle's death.",image:"https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85",solution:"Lena — the wedding planner",truth:"Lena altered the seating chart to create a private meeting and then denied being near the lounge. A revised schedule in her folder and a guest's photograph contradict her statement.",suspects:[["Lena","Wedding planner","I was checking the reception hall. I never entered the private lounge.","https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"],["Marco","Best man","I was giving a speech when the guests noticed he was missing.","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"],["Amelia","Bride","I was with my family. I did not know he had gone to the lounge.","https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"],["Robert","Venue manager","I was checking the kitchen and the guest entrance.","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"]],clues:[["Revised seating chart","A last-minute seating change placed the victim near the private lounge.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Photograph","A guest photo shows Lena outside the lounge during her claimed absence.","https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80"],["Lounge key","The lounge key was returned with the wedding planner's clipboard.","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80"],["Schedule note","A note in Lena's folder marks a private meeting that was not on the official plan.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Guest testimony","A guest heard Lena say the victim needed to sign a document that night.","https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80"]]},
+{title:"The Vanishing Art",type:"ART THEFT",location:"The Vesper Gallery",story:"A priceless painting disappeared during a private exhibition. The gallery's motion sensors never triggered, and the frame was left hanging on the wall. Four people had access to the restoration wing.",objective:"Find who replaced the original painting.",image:"https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1400&q=85",solution:"Isabel — the art restorer",truth:"Isabel made a near-perfect copy during restoration and switched it before the exhibition opened. A pigment sample and her private restoration notes reveal the substitution.",suspects:[["Isabel","Art restorer","I completed the restoration weeks ago. The painting was authentic when I left.","https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80"],["Henry","Gallery director","I welcomed the guests and stayed in the main hall.","https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"],["Luca","Security officer","The sensors did not activate. I saw no one enter the wing.","https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"],["Mina","Collector","I came to view the painting. I never entered the restoration room.","https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"]],clues:[["Pigment sample","The paint on the displayed canvas contains a modern pigment absent from the original.","https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=700&q=80"],["Restoration notes","A private notebook records measurements for a second canvas.","https://images.unsplash.com/photo-1455390582262-044cdeepa?auto=format&fit=crop&w=700&q=80"],["Frame dust","Dust marks show the painting was removed and replaced recently.","https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=700&q=80"],["Wing access","The restoration wing was opened with Isabel's staff card before the exhibition.","https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=700&q=80"],["Shipping label","A crate addressed to Isabel's private studio was collected the morning after the event.","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80"]]}
+];
 
-// ==========================================
-// THE LAST SECRET - DETECTIVE MYSTERY GAME
-// ==========================================
+let detectiveName = "Detective";
+let currentCase = 0;
+let collected = [];
+let questioned = [];
+let completed = new Set();
+let currentSuspect = null;
 
-
-// 1. GET HTML ELEMENTS
-
-const introScreen = document.getElementById("introScreen");
-const gameScreen = document.getElementById("gameScreen");
-const endScreen = document.getElementById("endScreen");
-
-const modal = document.getElementById("modal");
-const modalTitle = document.getElementById("modalTitle");
-const modalText = document.getElementById("modalText");
-
-
-// 2. GAME VARIABLES
-
-let collectedClues = [];
-let questionedSuspects = [];
-
-const realThief = "daniel";
-
-
-// 3. CLUES INFORMATION
-
-const clues = {
-
-    window: {
-        title: "Broken Window",
-        description: "You examine the broken window. Most of the glass is outside the mansion. This means someone broke the window FROM INSIDE to make it look like an outside robbery."
-    },
-
-    glove: {
-        title: "Black Glove",
-        description: "You find a black leather glove. Inside it, there is a small embroidered letter D. Someone tried to hide their initials."
-    },
-
-    letter: {
-        title: "Secret Letter",
-        description: "The letter says: Daniel, you have until Friday to repay the money. Otherwise, everyone will discover what you did. It is signed by an unknown person."
-    },
-
-    clock: {
-        title: "Broken Clock",
-        description: "The clock stopped at 10:15 PM. The owner confirms that the electricity went out at exactly that time."
-    },
-
-    footprint: {
-        title: "Footprints",
-        description: "You discover footprints outside the room. They belong to someone wearing expensive formal shoes. There are no signs of mud."
-    }
-
-};
-
-
-// 4. SUSPECTS INFORMATION
-
-const suspects = {
-
-    sarah: {
-        name: "Sarah",
-        role: "Housekeeper",
-        answer: "I was cleaning the kitchen all evening. I heard something fall during the blackout, but I never went near the diamond room."
-    },
-
-    james: {
-        name: "James",
-        role: "Butler",
-        answer: "I was serving drinks to the guests. I remember seeing Daniel near the hallway before the lights went out."
-    },
-
-    emily: {
-        name: "Emily",
-        role: "Owner's Daughter",
-        answer: "I was in my bedroom. My father and I had an argument earlier, but I would never steal his diamond."
-    },
-
-    daniel: {
-        name: "Daniel",
-        role: "Business Partner",
-        answer: "I was outside in the garden at 10:15 PM. I never entered the diamond room. I was wearing my brown leather gloves that evening."
-    }
-
-};
-
-
-// 5. START THE GAME
-
-function startGame() {
-
-    introScreen.classList.add("hidden");
-    endScreen.classList.add("hidden");
-
-    gameScreen.classList.remove("hidden");
-
-    resetInvestigation();
-
+const $ = id => document.getElementById(id);
+const screens = ["welcomeScreen","dashboardScreen","caseScreen","reportScreen"];
+function showScreen(id){screens.forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function beginGame(){const name=$("detectiveName").value.trim();if(!name){$("detectiveName").focus();$("detectiveName").placeholder="Please enter your detective name";return;}detectiveName=name;$("headerDetective").textContent=detectiveName.toUpperCase();$("welcomeName").textContent=detectiveName;showDashboard();}
+function showHome(){showScreen("welcomeScreen");}
+function showDashboard(){renderDashboard();showScreen("dashboardScreen");}
+function renderDashboard(){
+  $("progressText").textContent=`${completed.size} / 12`;
+  $("progressBar").style.width=`${completed.size/12*100}%`;
+  $("caseGrid").innerHTML=cases.map((c,i)=>`<article class="case-card" onclick="openCase(${i})"><div class="case-status">${completed.has(i)?"FILE REVIEWED":"OPEN FILE"}</div><img src="${c.image}" alt=""><div class="case-card-content"><span class="case-id">CASE FILE #${String(i+1).padStart(3,"0")} · ${c.type}</span><h3>${c.title}</h3><p>${c.location}</p></div></article>`).join("");
 }
+function openCase(index){currentCase=index;collected=[];questioned=[];currentSuspect=null;const c=cases[index];$("caseNumber").textContent=`CASE FILE #${String(index+1).padStart(3,"0")}`;$("caseType").textContent=`${c.type} INVESTIGATION`;$("caseTitle").textContent=c.title;$("caseLocation").textContent=c.location;$("caseStory").textContent=c.story;$("caseObjective").textContent=c.objective;$("caseHeroImage").src=c.image;$("evidenceCount").textContent="0";$("logCount").textContent="0 ITEMS";$("evidenceLog").textContent="No evidence collected yet.";$("interviewContent").textContent="Select a suspect to begin questioning.";$("accusationHint").textContent="Collect at least 3 pieces of evidence before submitting.";$("accusedSelect").innerHTML='<option value="">Choose a suspect…</option>'+c.suspects.map((s,i)=>`<option value="${i}">${s[0]} — ${s[1]}</option>`).join("");$("evidenceGrid").innerHTML=c.clues.map((clue,i)=>`<button class="evidence-card" id="clue${i}" onclick="inspectClue(${i})"><img src="${clue[2]}" alt=""><div class="evidence-caption"><b>${clue[0]} <span class="found-tag" id="tag${i}"></span></b><span>CLICK TO EXAMINE</span></div></button>`).join("");$("suspectList").innerHTML=c.suspects.map((s,i)=>`<button class="suspect-card" id="suspect${i}" onclick="questionSuspect(${i})"><img class="suspect-avatar" src="${s[3]}" alt=""><span><b>${s[0]}</b><small>${s[1]}</small></span></button>`).join("");showScreen("caseScreen");}
+function inspectClue(index){if(collected.includes(index))return;collected.push(index);const clue=cases[currentCase].clues[index];$("evidenceCount").textContent=collected.length;$("logCount").textContent=`${collected.length} ITEMS`;$("clue"+index).classList.add("found");$("tag"+index).textContent="✓ FOUND";$("evidenceLog").innerHTML=collected.map(i=>`<div class="log-item">✓ ${cases[currentCase].clues[i][0]}</div>`).join("");$("modalImage").src=clue[2];$("modalTitle").textContent=clue[0];$("modalText").textContent=clue[1];$("modal").classList.remove("hidden");}
+function questionSuspect(index){currentSuspect=index;const s=cases[currentCase].suspects[index];document.querySelectorAll(".suspect-card").forEach(el=>el.classList.remove("selected"));$("suspect"+index).classList.add("selected");if(!questioned.includes(index))questioned.push(index);$("interviewContent").innerHTML=`<strong>${s[0]} · ${s[1]}</strong><br><br>“${s[2]}”<br><br><span style="color:#c6a46a">Interview recorded in your notebook.</span>`;}
+function closeModal(){$("modal").classList.add("hidden");}
+function submitAccusation(){const choice=$("accusedSelect").value;if(choice===""){ $("accusationHint").textContent="Choose a suspect before submitting.";return;}if(collected.length<3){$("accusationHint").textContent="You need at least 3 pieces of evidence. Keep investigating.";return;}const c=cases[currentCase];const accused=c.suspects[Number(choice)][0];const correct=accused===c.solution.split(" — ")[0];completed.add(currentCase);$("reportCaseNo").textContent=`CASE #${String(currentCase+1).padStart(3,"0")}`;$("reportTitle").innerHTML=correct?'CASE <em>CLOSED</em>':'CASE <em>REVIEWED</em>';$("reportVerdict").textContent=correct?"CORRECT DEDUCTION":"INCORRECT ACCUSATION";$("reportVerdict").classList.toggle("wrong",!correct);$("reportText").textContent=correct?`Excellent work, Detective ${detectiveName}. Your evidence and deduction exposed the truth. The investigation team confirms your conclusion.`:`Your accusation does not match the evidence. The case team has completed the investigation and identified the responsible person. Study the report carefully before your next case.`;$("reportDetective").textContent=detectiveName;$("reportCaseName").textContent=c.title;$("reportEvidence").textContent=`${collected.length} / 5 collected`;$("truthHeading").textContent=c.solution;$("truthText").textContent=c.truth;$("nextCaseBtn").textContent=currentCase===11?"RETURN TO CASE FILES →":"NEXT CASE →";showScreen("reportScreen");}
+function nextCase(){if(currentCase===11){showDashboard();return;}openCase(currentCase+1);}
+$("detectiveName").addEventListener("keydown",e=>{if(e.key==="Enter")beginGame();});
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal();});
 
 
-// 6. RESET INVESTIGATION
-
-function resetInvestigation() {
-
-    collectedClues = [];
-    questionedSuspects = [];
-
-    document.getElementById("evidenceCount").textContent = "0 / 5";
-
-    document.getElementById("evidenceList").innerHTML =
-        '<p class="empty">No evidence collected yet.</p>';
-
-    document.getElementById("interviewText").textContent =
-        "Select a suspect to begin questioning.";
-
-    document.getElementById("suspectChoice").value = "";
-
-    document.querySelectorAll(".found").forEach(element => {
-        element.textContent = "";
-    });
-
-    document.querySelectorAll(".clue-card").forEach(card => {
-        card.style.borderColor = "";
-    });
-
-}
-
-
-// 7. INVESTIGATE CLUES
-
-function investigate(clueName) {
-
-    // Check if already investigated
-
-    if (collectedClues.includes(clueName)) {
-
-        showModal(
-            "Already Investigated",
-            "You already collected this evidence!"
-        );
-
-        return;
-    }
-
-    // Add clue to collected evidence
-
-    collectedClues.push(clueName);
-
-    const clue = clues[clueName];
-
-    // Update evidence counter
-
-    document.getElementById("evidenceCount").textContent =
-        collectedClues.length + " / 5";
-
-    // Update evidence list
-
-    const evidenceList = document.getElementById("evidenceList");
-
-    if (collectedClues.length === 1) {
-        evidenceList.innerHTML = "";
-    }
-
-    const evidenceItem = document.createElement("div");
-
-    evidenceItem.className = "evidence-item";
-    evidenceItem.textContent = "✓ " + clue.title;
-
-    evidenceList.appendChild(evidenceItem);
-
-    // Mark clue as found
-
-    document.getElementById("found-" + clueName).textContent =
-        "✓ FOUND";
-
-    // Change card border
-
-    const card = document.querySelector(
-        '[onclick="investigate(\'' + clueName + '\')"]'
-    );
-
-    if (card) {
-        card.style.borderColor = "#8ed6a1";
-    }
-
-    // Show clue information
-
-    showModal(clue.title, clue.description);
-
-}
-
-
-// 8. QUESTION SUSPECTS
-
-function question(suspectName) {
-
-    const suspect = suspects[suspectName];
-
-    if (!suspect) {
-        return;
-    }
-
-    const interviewText =
-        document.getElementById("interviewText");
-
-    // Show suspect's information
-
-    interviewText.innerHTML =
-        "<strong>" + suspect.name +
-        " - " + suspect.role +
-        "</strong><br><br>" +
-        '"' + suspect.answer + '"';
-
-    // Remember questioned suspects
-
-    if (!questionedSuspects.includes(suspectName)) {
-
-        questionedSuspects.push(suspectName);
-
-    }
-
-}
-
-
-// 9. SOLVE THE CASE
-
-function solveCase() {
-
-    const choice =
-        document.getElementById("suspectChoice").value;
-
-    // Check if a suspect was selected
-
-    if (choice === "") {
-
-        showModal(
-            "No Accusation",
-            "Please choose a suspect first!"
-        );
-
-        return;
-    }
-
-    // Require at least 3 clues
-
-    if (collectedClues.length < 3) {
-
-        showModal(
-            "Not Enough Evidence",
-            "You need to investigate at least 3 clues before solving the case!"
-        );
-
-        return;
-    }
-
-    // Show ending screen
-
-    gameScreen.classList.add("hidden");
-    endScreen.classList.remove("hidden");
-
-    const endTitle =
-        document.getElementById("endTitle");
-
-    const endMessage =
-        document.getElementById("endMessage");
-
-    const finalDetails =
-        document.getElementById("finalDetails");
-
-
-    // Correct accusation
-
-    if (choice === realThief) {
-
-        endTitle.textContent = "CASE SOLVED!";
-
-        endMessage.textContent =
-            "Congratulations, Detective! You discovered the real thief and solved the mystery!";
-
-        finalDetails.innerHTML =
-            "<strong>THE THIEF WAS DANIEL!</strong><br><br>" +
-            "The black glove had his initial. " +
-            "The secret letter revealed his financial problems. " +
-            "James saw him near the hallway. " +
-            "Daniel lied about being in the garden.";
-
-    }
-
-    // Wrong accusation
-
-    else {
-
-        endTitle.textContent = "CASE UNSOLVED";
-
-        endMessage.textContent =
-            "Unfortunately, your accusation was incorrect. You accused " +
-            suspects[choice].name + ".";
-
-        finalDetails.innerHTML =
-            "<strong>THE REAL THIEF WAS DANIEL!</strong><br><br>" +
-            "Daniel had serious financial problems. " +
-            "He stole the diamond and staged the broken window " +
-            "to make it look like an outside robbery.";
-
-    }
-
-    // Investigation statistics
-
-    finalDetails.innerHTML +=
-        "<br><br>Evidence collected: " +
-        collectedClues.length + " / 5" +
-        "<br>Suspects questioned: " +
-        questionedSuspects.length + " / 4";
-
-}
-
-
-// 10. SHOW POPUP
-
-function showModal(title, description) {
-
-    modalTitle.textContent = title;
-
-    modalText.textContent = description;
-
-    modal.classList.remove("hidden");
-
-}
-
-
-// 11. CLOSE POPUP
-
-function closeModal() {
-
-    modal.classList.add("hidden");
-
-}
-
-
-// 12. PLAY AGAIN
-
-function restartGame() {
-
-    modal.classList.add("hidden");
-
-    endScreen.classList.add("hidden");
-
-    introScreen.classList.remove("hidden");
-
-    resetInvestigation();
-
-}
-
-
-// 13. START WITH A CLEAN GAME
-
-resetInvestigation();
