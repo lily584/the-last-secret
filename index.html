@@ -1,222 +1,105 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Last Secret | Detective Game</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Last Secret — Detective Files</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#" onclick="showHome();return false;"><span class="brand-mark">✦</span><span>THE LAST <b>SECRET</b></span></a>
+    <div class="top-right"><span class="status-dot"></span><span>DETECTIVE DATABASE</span><span class="top-divider"></span><span id="headerDetective">UNASSIGNED DETECTIVE</span></div>
+  </header>
 
-    <div class="game-container">
-
-        <!-- INTRO SCREEN -->
-        <section id="introScreen" class="screen">
-            <div class="intro-content">
-                <p class="eyebrow">A DETECTIVE MYSTERY GAME</p>
-                <h1>THE LAST <span>SECRET</span></h1>
-                <div class="divider"></div>
-                <p class="intro-text">
-                    A priceless diamond has disappeared.
-                    Four suspects. One thief.
-                    Can you discover the truth?
-                </p>
-                <p class="case-number">CASE FILE #001</p>
-                <button onclick="startGame()" class="main-button">
-                    START INVESTIGATION
-                </button>
-            </div>
-        </section>
-
-        <!-- GAME SCREEN -->
-        <section id="gameScreen" class="screen hidden">
-
-            <header class="topbar">
-                <div>
-                    <span class="small-label">DETECTIVE FILE</span>
-                    <h2>THE LAST SECRET</h2>
-                </div>
-                <div class="case-status">CASE #001</div>
-            </header>
-
-            <div class="story-box">
-                <h3>THE CRIME SCENE</h3>
-                <p>
-                    Last night, at Blackwood Mansion, the famous
-                    Blue Diamond disappeared from a locked room.
-                    The owner, Mr. Blackwood, called the police.
-                    Four people were inside the mansion.
-                    The theft happened during a power outage.
-                </p>
-                <p class="warning">
-                    Your mission: Find the thief before midnight.
-                </p>
-            </div>
-
-            <div class="progress-area">
-                <span>Evidence collected:</span>
-                <strong id="evidenceCount">0 / 5</strong>
-            </div>
-
-            <div class="section-title">
-                <span>01</span>
-                INVESTIGATE THE SCENE
-            </div>
-
-            <p class="instruction">
-                Click each object to investigate it.
-            </p>
-
-            <div class="clue-grid">
-
-                <button class="clue-card" onclick="investigate('window')">
-                    <span class="clue-icon">🪟</span>
-                    <strong>Broken Window</strong>
-                    <small>Examine the glass</small>
-                    <span class="found" id="found-window"></span>
-                </button>
-
-                <button class="clue-card" onclick="investigate('glove')">
-                    <span class="clue-icon">🧤</span>
-                    <strong>Black Glove</strong>
-                    <small>Found near the desk</small>
-                    <span class="found" id="found-glove"></span>
-                </button>
-
-                <button class="clue-card" onclick="investigate('letter')">
-                    <span class="clue-icon">✉️</span>
-                    <strong>Secret Letter</strong>
-                    <small>Under the carpet</small>
-                    <span class="found" id="found-letter"></span>
-                </button>
-
-                <button class="clue-card" onclick="investigate('clock')">
-                    <span class="clue-icon">🕰️</span>
-                    <strong>Broken Clock</strong>
-                    <small>Near the diamond case</small>
-                    <span class="found" id="found-clock"></span>
-                </button>
-
-                <button class="clue-card" onclick="investigate('footprint')">
-                    <span class="clue-icon">👣</span>
-                    <strong>Footprints</strong>
-                    <small>Outside the room</small>
-                    <span class="found" id="found-footprint"></span>
-                </button>
-
-            </div>
-
-            <div class="evidence-box">
-                <h3>📁 YOUR EVIDENCE</h3>
-                <div id="evidenceList">
-                    <p class="empty">No evidence collected yet.</p>
-                </div>
-            </div>
-
-            <div class="section-title">
-                <span>02</span>
-                QUESTION THE SUSPECTS
-            </div>
-
-            <p class="instruction">
-                Speak to everyone. Pay attention to their answers.
-            </p>
-
-            <div class="suspect-grid">
-
-                <button class="suspect-card" onclick="question('sarah')">
-                    <span>👩🏻</span>
-                    <strong>Sarah</strong>
-                    <small>The Housekeeper</small>
-                </button>
-
-                <button class="suspect-card" onclick="question('james')">
-                    <span>👨🏻</span>
-                    <strong>James</strong>
-                    <small>The Butler</small>
-                </button>
-
-                <button class="suspect-card" onclick="question('emily')">
-                    <span>👩🏼</span>
-                    <strong>Emily</strong>
-                    <small>The Owner's Daughter</small>
-                </button>
-
-                <button class="suspect-card" onclick="question('daniel')">
-                    <span>🧔🏻</span>
-                    <strong>Daniel</strong>
-                    <small>The Business Partner</small>
-                </button>
-
-            </div>
-
-            <div class="interview-box" id="interviewBox">
-                <h3>INTERROGATION ROOM</h3>
-                <p id="interviewText">
-                    Select a suspect to begin questioning.
-                </p>
-            </div>
-
-            <div class="section-title">
-                <span>03</span>
-                SOLVE THE CASE
-            </div>
-
-            <p class="instruction">
-                When you have collected the clues, choose who you believe stole the diamond.
-            </p>
-
-            <div class="accusation-box">
-
-                <label for="suspectChoice">WHO IS THE THIEF?</label>
-
-                <select id="suspectChoice">
-                    <option value="">Choose a suspect...</option>
-                    <option value="sarah">Sarah</option>
-                    <option value="james">James</option>
-                    <option value="emily">Emily</option>
-                    <option value="daniel">Daniel</option>
-                </select>
-
-                <button onclick="solveCase()" class="main-button">
-                    SUBMIT MY ACCUSATION
-                </button>
-
-            </div>
-
-        </section>
-
-        <!-- END SCREEN -->
-        <section id="endScreen" class="screen hidden">
-            <div class="end-content">
-                <p class="eyebrow">CASE FILE #001</p>
-                <h1 id="endTitle">CASE CLOSED</h1>
-                <div class="divider"></div>
-                <p id="endMessage"></p>
-                <div id="finalDetails"></div>
-                <button onclick="restartGame()" class="main-button">
-                    PLAY AGAIN
-                </button>
-            </div>
-        </section>
-
-    </div>
-
-    <div id="modal" class="modal hidden">
-        <div class="modal-content">
-            <button class="close-button" onclick="closeModal()">✕</button>
-            <p class="eyebrow">INVESTIGATION REPORT</p>
-            <h2 id="modalTitle"></h2>
-            <p id="modalText"></p>
-            <button onclick="closeModal()" class="main-button">
-                CONTINUE
-            </button>
+  <main>
+    <section id="welcomeScreen" class="screen welcome-screen">
+      <div class="welcome-copy">
+        <p class="eyebrow">CONFIDENTIAL · PRIVATE INVESTIGATION UNIT</p>
+        <h1>Every secret<br><em>leaves a trace.</em></h1>
+        <p class="lead">Twelve cases. Dozens of suspects. One truth hidden beneath every lie. Your investigation starts here.</p>
+        <div class="name-panel">
+          <label for="detectiveName">ENTER YOUR DETECTIVE NAME</label>
+          <div class="name-row"><input id="detectiveName" maxlength="24" placeholder="e.g. Alex Morgan" autocomplete="off"><button class="primary-btn" onclick="beginGame()">OPEN YOUR FILE <span>→</span></button></div>
+          <p class="micro">Your name will appear on every case report.</p>
         </div>
-    </div>
+      </div>
+      <div class="welcome-visual">
+        <div class="visual-frame"><img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=1200&q=85" alt="Moody detective office"></div>
+        <div class="visual-stamp">CASE<br>FILES<br><b>001—012</b></div>
+        <div class="visual-caption">BLACKWOOD INVESTIGATION ARCHIVE <span>EST. 1987</span></div>
+      </div>
+      <div class="welcome-bottom"><span>01 / 12 CASES AVAILABLE</span><span>THE TRUTH IS IN THE DETAILS</span></div>
+    </section>
 
-    <script src="script.js"></script>
+    <section id="dashboardScreen" class="screen hidden">
+      <div class="section-heading">
+        <div><p class="eyebrow">PRIVATE INVESTIGATION UNIT</p><h2>Good evening, <em id="welcomeName">Detective</em>.</h2><p class="muted">Select an open file to begin your investigation.</p></div>
+        <div class="progress-card"><span>CASE PROGRESS</span><strong id="progressText">0 / 12</strong><div class="progress-track"><i id="progressBar"></i></div></div>
+      </div>
+      <div class="dashboard-layout">
+        <div class="case-grid" id="caseGrid"></div>
+        <aside class="archive-note"><div class="note-icon">✦</div><p class="eyebrow">FIELD NOTE</p><h3>Look closer.</h3><p>Question everyone. Examine everything. A confident story is not always a true one.</p><div class="note-line"></div><span>— CHIEF INSPECTOR</span></aside>
+      </div>
+    </section>
 
+    <section id="caseScreen" class="screen hidden">
+      <div class="case-topline"><button class="back-btn" onclick="showDashboard()">← ALL CASES</button><span id="caseNumber">CASE FILE #001</span><span class="classified">CLASSIFIED</span></div>
+      <div class="case-hero">
+        <img id="caseHeroImage" src="" alt="Case scene">
+        <div class="hero-shade"></div>
+        <div class="hero-content"><p class="eyebrow" id="caseType">MURDER INVESTIGATION</p><h1 id="caseTitle">The Last Secret</h1><p id="caseLocation" class="hero-location">Blackwood Mansion</p></div>
+        <div class="hero-photo-label">CRIME SCENE PHOTOGRAPH · EVIDENCE A</div>
+      </div>
+      <div class="case-intro"><div><p class="eyebrow">INCIDENT SUMMARY</p><p id="caseStory"></p></div><div class="objective"><span>YOUR OBJECTIVE</span><strong id="caseObjective">Identify the person responsible.</strong><small>Evidence collected: <b id="evidenceCount">0</b> / 5</small></div></div>
 
+      <div class="investigation-columns">
+        <section class="panel scene-panel">
+          <div class="panel-heading"><div><p class="eyebrow">01 · FIELD INVESTIGATION</p><h3>Examine the scene</h3></div><span class="panel-number">01</span></div>
+          <p class="muted small">Select each evidence photograph to inspect it.</p>
+          <div class="evidence-grid" id="evidenceGrid"></div>
+          <div class="evidence-log"><div class="log-title">▤ EVIDENCE LOG <span id="logCount">0 ITEMS</span></div><div id="evidenceLog" class="log-content">No evidence collected yet.</div></div>
+        </section>
+        <section class="panel suspect-panel">
+          <div class="panel-heading"><div><p class="eyebrow">02 · INTERVIEWS</p><h3>Question the suspects</h3></div><span class="panel-number">02</span></div>
+          <p class="muted small">Listen carefully. Contradictions matter.</p>
+          <div class="suspect-list" id="suspectList"></div>
+          <div class="interview-box"><div class="interview-label"><span class="record-dot"></span> INTERROGATION TRANSCRIPT</div><div id="interviewContent">Select a suspect to begin questioning.</div></div>
+        </section>
+      </div>
+
+      <section class="panel accusation-panel">
+        <div class="panel-heading"><div><p class="eyebrow">03 · FINAL DEDUCTION</p><h3>Submit your conclusion</h3></div><span class="panel-number">03</span></div>
+        <p class="muted small">Review the evidence and choose the person you believe is responsible.</p>
+        <div class="accusation-row"><label for="accusedSelect">I ACCUSE</label><select id="accusedSelect"><option value="">Choose a suspect…</option></select><button class="primary-btn" onclick="submitAccusation()">SUBMIT ACCUSATION <span>→</span></button></div>
+        <p id="accusationHint" class="micro">Collect at least 3 pieces of evidence before submitting.</p>
+      </section>
+    </section>
+
+    <section id="reportScreen" class="screen hidden">
+      <div class="report-wrap">
+        <div class="report-top"><span>BLACKWOOD INVESTIGATION ARCHIVE</span><span id="reportCaseNo">CASE #001</span></div>
+        <div class="report-seal">✦</div>
+        <p class="eyebrow">OFFICIAL INVESTIGATION REPORT</p>
+        <h1 id="reportTitle">CASE <em>CLOSED</em></h1>
+        <div id="reportVerdict" class="verdict"></div>
+        <p id="reportText" class="report-text"></p>
+        <div class="report-details"><div><span>DETECTIVE</span><b id="reportDetective"></b></div><div><span>CASE</span><b id="reportCaseName"></b></div><div><span>EVIDENCE</span><b id="reportEvidence"></b></div></div>
+        <div class="truth-box"><p class="eyebrow">THE TRUTH</p><h3 id="truthHeading"></h3><p id="truthText"></p></div>
+        <div class="report-actions"><button class="primary-btn" id="nextCaseBtn" onclick="nextCase()">NEXT CASE →</button><button class="secondary-btn" onclick="showDashboard()">RETURN TO CASE FILES</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" onclick="closeModal()">×</button><p class="eyebrow">EVIDENCE DETAIL</p><div id="modalImageWrap"><img id="modalImage" src="" alt=""></div><h2 id="modalTitle"></h2><p id="modalText"></p><button class="secondary-btn" onclick="closeModal()">CLOSE FILE</button></div></div>
+  <footer><span>THE LAST SECRET © 2026</span><span>FICTIONAL DETECTIVE GAME · ALL CASES ARE FICTIONAL</span><span>CONFIDENTIAL ARCHIVE</span></footer>
+  <script src="script.js"></script>
 </body>
 </html>
+
+
+        
