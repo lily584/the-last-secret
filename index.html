@@ -1,103 +1,200 @@
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Last Secret — The Dark Files</title>
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
+  <title>THE LAST SECRET — The Dark Files</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
+
 <body>
-<div id="app">
-<section id="screen-intro" class="screen active">
-<div class="intro-video-wrap">
-<video id="introVideo" muted playsinline preload="auto">
-<source src="assets/videos/intro.mp4" type="video/mp4">
-</video>
-</div>
-<div class="intro-overlay">
-<img class="logo" src="assets/images/case-cover.jpg" alt="The Last Secret">
-<p class="tagline" id="introTagline">The Dark Files</p>
-<button id="btnSkipIntro" class="btn primary">Start</button>
-</div>
-</section>
-<section id="screen-language" class="screen">
-<div class="panel">
-<h1>Choose language</h1>
-<div class="row">
-<button class="btn primary" data-lang="en">English</button>
-<button class="btn primary" data-lang="ar">العربية</button>
-</div>
-</div>
-</section>
-<section id="screen-login" class="screen">
-<div class="panel">
-<h1 id="loginTitle">Detective Name</h1>
-<p id="loginHint">
-Enter your detective name.</p>
-<input id="detectiveName" class="input" type="text" placeholder="Lily">
-<button id="btnStart" class="btn primary">Start Investigation</button>
-</div>
-</section>
-<section id="screen-dashboard" class="screen">
-<div class="panel">
-<h1 id="dashboardTitle">The Dark Files</h1>
-<p id="dashboardSubtitle"></p>
-<div class="row">
-<button id="btnCases" class="btn primary">Cases</button>
-<button id="btnSettings" class="btn">Settings</button>
-</div>
-</div>
-</section>
-<section id="screen-cases" class="screen">
-<div class="panel">
-<h1 id="casesTitle">Cases</h1>
-<div id="casesList" class="list"></div>
-<button id="btnBackToDashboard" class="btn">Back</button>
-</div>
-</section>
-<section id="screen-case" class="screen">
-<div class="panel">
-<h1 id="caseTitle">Case Title</h1>
-<p id="caseMeta"></p>
-<div class="media-grid" id="caseMedia"></div>
-<div class="section">
-<h2>Evidence</h2><div id="caseEvidence"></div>
-</div>
-<div class="section">
-<h2>Suspects</h2>
-<div id="caseSuspects" class="cards"></div>
-</div>
-<div class="section"><h2>WhatsApp</h2>
-<div id="caseWhatsApp" class="chat"></div>
-</div>
-<div class="section">
-<h2>Calls</h2>
-<div id="caseCalls" class="calls"></div>
-</div>
-<div class="section">
-<h2>Accuse</h2>
-<div class="row">
-<select id="accuseSelect" class="input"></select>
-<button id="btnAccuse" class="btn danger">Accuse</button>
-</div>
-<p id="accuseFeedback"></p>
-</div>
-<button id="btnBackToCases" class="btn">Back to cases</button> </div>
-</section>
-<section id="screen-settings" class="screen">
-<div class="panel">
-<h1>Settings</h1>
-<div class="row">
-<button class="btn" data-lang="en">English</button>
-<button class="btn" data-lang="ar">العربية</button>
-</div>
-<div class="row">
-<button id="btnReset" class="btn">Reset progress</button>
-</div>
-<button id="btnBackToDashboard2" class="btn">Back</button>
-</div>
-</section>
-</div>
-<script src="script.js"></script>
+
+  <!-- INTRO SCREEN -->
+  <section id="screen-intro" class="screen active">
+    <video id="introVideo" autoplay muted loop playsinline>
+      <source src="assets/videos/intro.mp4" type="video/mp4">
+    </video>
+
+    <div class="intro-content">
+      <h1>THE LAST SECRET</h1>
+      <p>Every secret leaves a trace.</p>
+      <button id="btnSkipIntro" class="primary-btn">
+        START INVESTIGATION
+      </button>
+    </div>
+  </section>
+
+  <!-- LANGUAGE SCREEN -->
+  <section id="screen-language" class="screen">
+    <div class="language-box">
+      <h2>Choose Your Language</h2>
+      <p>Select the language for your investigation.</p>
+
+      <button class="primary-btn" data-lang="en">
+        ENGLISH
+      </button>
+
+      <button class="secondary-btn" data-lang="ar">
+        العربية
+      </button>
+    </div>
+  </section>
+
+  <!-- LOGIN SCREEN -->
+  <section id="screen-login" class="screen">
+    <div class="login-box">
+      <h2>IDENTIFY YOURSELF</h2>
+      <p>Your detective journey begins here.</p>
+
+      <input
+        type="text"
+        id="detectiveName"
+        placeholder="Enter your detective name"
+        maxlength="25"
+        autocomplete="off"
+      >
+
+      <button id="btnStart" class="primary-btn">
+        ENTER THE DARK FILES
+      </button>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="screen-dashboard" class="screen">
+
+    <header class="topbar">
+      <div class="logo">
+        THE LAST <span>SECRET</span>
+      </div>
+
+      <nav>
+        <button id="btnCases">CASES</button>
+        <button id="btnSettings">SETTINGS</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="welcome-section">
+        <h1>Welcome, Detective</h1>
+        <p>The truth is buried. Your job is to uncover it.</p>
+      </div>
+
+      <div id="dashboardStats" class="stats-grid">
+      </div>
+
+      <div class="section-heading">
+        <h2>YOUR INVESTIGATION</h2>
+        <button id="btnCases" class="primary-btn">
+          VIEW ALL CASES
+        </button>
+      </div>
+
+      <p>
+        Twenty mysterious cases are waiting for you.
+        Examine the evidence, question the suspects,
+        and discover the truth.
+      </p>
+    </main>
+
+    <footer>THE DARK FILES — CLASSIFIED</footer>
+  </section>
+
+  <!-- CASES SCREEN -->
+  <section id="screen-cases" class="screen">
+
+    <header class="topbar">
+      <div class="logo">
+        THE LAST <span>SECRET</span>
+      </div>
+      <button id="btnBackToDashboard" class="secondary-btn">
+        BACK TO DASHBOARD
+      </button>
+    </header>
+
+    <div class="section-heading">
+      <h2>CLASSIFIED CASE FILES</h2>
+    </div>
+
+    <div id="casesList"></div>
+
+  </section>
+
+  <!-- CASE DETAILS SCREEN -->
+  <section id="screen-case" class="screen">
+
+    <button id="btnBackToCases" class="secondary-btn">
+      BACK TO CASES
+    </button>
+
+    <h1 id="caseTitle">CASE FILE</h1>
+
+    <p id="caseMeta"></p>
+
+    <div id="caseMedia"></div>
+
+    <section class="case-section">
+      <h3>01 — EVIDENCE ROOM</h3>
+      <div id="caseEvidence"></div>
+    </section>
+
+    <section class="case-section">
+      <h3>02 — SUSPECTS</h3>
+      <div id="caseSuspects"></div>
+    </section>
+
+    <section class="case-section">
+      <h3>03 — WHATSAPP MESSAGES</h3>
+      <div id="caseWhatsApp"></div>
+    </section>
+
+    <section class="case-section">
+      <h3>04 — CALL RECORDS</h3>
+      <div id="caseCalls"></div>
+    </section>
+
+    <section class="case-section">
+      <h3>05 — FINAL ACCUSATION</h3>
+
+      <p>Study everything carefully. Who is responsible?</p>
+
+      <select id="accuseSelect">
+        <option value="">Choose a suspect</option>
+      </select>
+
+      <button id="btnAccuse" class="primary-btn">
+        SUBMIT ACCUSATION
+      </button>
+
+      <div id="accuseFeedback"></div>
+    </section>
+
+  </section>
+
+  <!-- SETTINGS SCREEN -->
+  <section id="screen-settings" class="screen">
+
+    <button id="btnBackToDashboard2" class="secondary-btn">
+      BACK TO DASHBOARD
+    </button>
+
+    <h1>SETTINGS</h1>
+
+    <section class="case-section">
+      <h3>GAME PROGRESS</h3>
+      <p>Your solved cases are saved in this browser.</p>
+
+      <button id="btnReset" class="danger-btn">
+        RESET GAME PROGRESS
+      </button>
+    </section>
+
+  </section>
+
 </body>
 </html>
+
+
