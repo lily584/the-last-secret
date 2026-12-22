@@ -1,922 +1,809 @@
+(() => {
+"use strict";
 
-/* ==========================================
-   THE LAST SECRET - VERSION 3
-   COMPLETE CRIME INVESTIGATION GAME
-========================================== */
+document.addEventListener("DOMContentLoaded", () => {
 
-const introScreen = document.getElementById("introScreen");
-const gameScreen = document.getElementById("gameScreen");
-const endScreen = document.getElementById("endScreen");
+  const $ = (id) => document.getElementById(id);
 
-const startButton = document.getElementById("startButton");
-const nextCaseButton = document.getElementById("nextCaseButton");
-const analyzeButton = document.getElementById("analyzeButton");
-const accuseButton = document.getElementById("accuseButton");
+  const required = [
+    "introScreen", "gameScreen", "endScreen", "startButton",
+    "nextCaseButton", "analyzeButton", "accuseButton",
+    "detectiveName", "playerName", "caseList", "caseName",
+    "caseImage", "caseDescription", "caseLocation", "caseDate",
+    "caseDifficulty", "caseStatus", "evidenceList",
+    "evidenceCount", "witnessList", "interviewCount",
+    "interviewResult", "analysisResult", "finalResult",
+    "suspectList", "progressBar", "progressText",
+    "endTitle", "endMessage", "caseExplanation"
+  ];
 
-let language = "en";
-let detective = "Detective";
-let currentCaseIndex = 0;
-let selectedSuspect = null;
-let collectedClues = [];
-let interviewedWitnesses = [];
-let analyzed = false;
-let completedCases = [];
+  const missing = required.filter(id => !$(id));
 
-/* ==========================================
-   TRANSLATIONS
-========================================== */
+  if (missing.length) {
+    console.error("THE LAST SECRET: missing HTML elements:", missing);
+    alert("Game setup error. Missing: " + missing.join(", "));
+    return;
+  }
 
-const translations = {
+  const text = {
     en: {
-        start: "ENTER THE INVESTIGATION",
-        enterName: "Enter your detective name...",
-        caseArchive: "CASE ARCHIVE",
-        selectCase: "Select a case to begin your investigation.",
-        activeCase: "ACTIVE CASE",
-        background: "CASE BACKGROUND",
-        location: "LOCATION",
-        date: "DATE",
-        difficulty: "DIFFICULTY",
-        open: "OPEN",
-        closed: "SOLVED",
-        progress: "INVESTIGATION PROGRESS",
-        progressMessage: "Collect evidence and question witnesses to uncover the truth.",
-        evidence: "EVIDENCE BOARD",
-        forensic: "FORENSIC DEPARTMENT",
-        evidenceInstruction: "Examine every clue carefully. Small details can reveal important information.",
-        collect: "COLLECT EVIDENCE",
-        collected: "COLLECTED",
-        interviews: "INTERROGATION ROOM",
-        witnessStatements: "WITNESS STATEMENTS",
-        interview: "INTERVIEW WITNESS",
-        interviewed: "INTERVIEW COMPLETED",
-        analysis: "ANALYZE THE EVIDENCE",
-        analyzeDescription: "Review the evidence and witness statements before making your final decision.",
-        analyzeButton: "ANALYZE THE CASE",
-        analysisComplete: "ANALYSIS COMPLETE",
-        accusation: "WHO IS RESPONSIBLE?",
-        accusationDescription: "Choose carefully. An incorrect accusation could allow the real criminal to escape.",
-        submit: "SUBMIT FINAL ACCUSATION",
-        selectSuspect: "Please select a suspect first.",
-        needEvidence: "You need to collect all 5 clues and interview all 3 witnesses before analyzing the case.",
-        needAnalysis: "Analyze the evidence before making your accusation.",
-        interviewFirst: "You must interview all 3 witnesses before making your final accusation.",
-        caseClosed: "INVESTIGATION CLOSED",
-        truth: "THE TRUTH IS REVEALED",
-        guilty: "YOU SOLVED THE CASE!",
-        innocent: "THE WRONG PERSON WAS ACCUSED",
-        culprit: "The real culprit was",
-        explanation: "CASE EXPLANATION",
-        return: "RETURN TO CASE ARCHIVE",
-        completed: "COMPLETED",
-        difficultyLabel: "DIFFICULTY",
-        easy: "EASY",
-        medium: "MEDIUM",
-        hard: "HARD",
-        clueFound: "Evidence collected successfully.",
-        witnessDone: "Witness statement recorded.",
-        analysisDone: "Your investigation has revealed important connections. You can now make your accusation.",
-        progressStart: "Your investigation has just begun.",
-        progressHalf: "You are getting closer to the truth.",
-        progressAlmost: "Almost there. Review your findings.",
-        progressFinished: "All investigation stages completed."
+      eyebrow:"EVERY CRIME HAS A STORY",
+      lead:"Twelve cases. Countless secrets. One detective. Can you uncover the truth?",
+      nameLabel:"Detective name",
+      namePlaceholder:"Enter your detective name...",
+      start:"ENTER THE INVESTIGATION",
+      warning:"WARNING: Every clue matters. Every lie leaves a trace.",
+      confidential:"CONFIDENTIAL INVESTIGATION",
+      archive:"CASE ARCHIVE",
+      detective:"DETECTIVE",
+      chooseCase:"Choose a case file to investigate.",
+      activeCase:"ACTIVE CASE",
+      background:"CASE BACKGROUND",
+      location:"LOCATION",
+      date:"DATE",
+      difficulty:"DIFFICULTY",
+      forensics:"FORENSIC DEPARTMENT",
+      evidence:"EVIDENCE BOARD",
+      witnessesLabel:"WITNESS STATEMENTS",
+      interrogation:"INTERROGATION ROOM",
+      detectiveDesk:"DETECTIVE'S DESK",
+      analysis:"ANALYZE THE EVIDENCE",
+      analysisHint:"Collect all five clues and interview all three witnesses to unlock your analysis.",
+      analyze:"ANALYZE THE CASE",
+      finalDecision:"FINAL DECISION",
+      accusation:"WHO IS RESPONSIBLE?",
+      accusationHint:"Review your findings, then select one suspect.",
+      submit:"SUBMIT FINAL ACCUSATION",
+      closed:"INVESTIGATION CLOSED",
+      return:"RETURN TO CASE ARCHIVE",
+      footer:"THE TRUTH IS HIDDEN IN THE DETAILS.",
+      collect:"COLLECT CLUE",
+      collected:"COLLECTED",
+      interview:"INTERVIEW WITNESS",
+      interviewed:"INTERVIEWED",
+      open:"OPEN",
+      solved:"SOLVED",
+      complete:"complete",
+      needAll:"Collect all 5 clues and interview all 3 witnesses first.",
+      needAnalysis:"Analyze the case before accusing someone.",
+      chooseSuspect:"Choose a suspect first.",
+      clueSaved:"Clue added to your evidence board.",
+      witnessSaved:"Witness statement recorded.",
+      analysisDone:"Analysis complete. You may now submit your accusation.",
+      correct:"CASE SOLVED",
+      wrong:"INCORRECT ACCUSATION",
+      realCulprit:"The real culprit was",
+      congratulations:"Excellent detective work. You uncovered the truth.",
+      tryAgain:"Your accusation was incorrect. Review the explanation below.",
+      caseExplanation:"CASE EXPLANATION",
+      noCases:"You have completed all twelve cases. Excellent work."
     },
 
     ar: {
-        start: "ابدأ التحقيق",
-        enterName: "اكتب اسم المحقق...",
-        caseArchive: "أرشيف القضايا",
-        selectCase: "اختر قضية لبدء التحقيق.",
-        activeCase: "القضية الحالية",
-        background: "تفاصيل القضية",
-        location: "الموقع",
-        date: "التاريخ",
-        difficulty: "الصعوبة",
-        open: "مفتوحة",
-        closed: "تم حلها",
-        progress: "تقدم التحقيق",
-        progressMessage: "اجمع الأدلة واستجوب الشهود لاكتشاف الحقيقة.",
-        evidence: "لوحة الأدلة",
-        forensic: "قسم الأدلة الجنائية",
-        evidenceInstruction: "افحص كل دليل بعناية. التفاصيل الصغيرة قد تكشف معلومات مهمة.",
-        collect: "اجمع الدليل",
-        collected: "تم جمعه",
-        interviews: "غرفة الاستجواب",
-        witnessStatements: "أقوال الشهود",
-        interview: "استجواب الشاهد",
-        interviewed: "تم الاستجواب",
-        analysis: "تحليل الأدلة",
-        analyzeDescription: "راجع الأدلة وأقوال الشهود قبل اتخاذ قرارك النهائي.",
-        analyzeButton: "حلل القضية",
-        analysisComplete: "اكتمل التحليل",
-        accusation: "من المسؤول؟",
-        accusationDescription: "اختر بعناية. الاتهام الخاطئ قد يسمح للمجرم الحقيقي بالهرب.",
-        submit: "تأكيد الاتهام النهائي",
-        selectSuspect: "من فضلك اختر مشتبهًا به أولاً.",
-        needEvidence: "يجب جمع الأدلة الخمسة واستجواب الشهود الثلاثة قبل تحليل القضية.",
-        needAnalysis: "يجب تحليل الأدلة قبل توجيه الاتهام.",
-        interviewFirst: "يجب استجواب الشهود الثلاثة قبل توجيه الاتهام.",
-        caseClosed: "تم إغلاق التحقيق",
-        truth: "الحقيقة ظهرت",
-        guilty: "لقد حللت القضية!",
-        innocent: "لقد اتهمت الشخص الخطأ",
-        culprit: "المسؤول الحقيقي هو",
-        explanation: "تفسير القضية",
-        return: "العودة إلى أرشيف القضايا",
-        completed: "مكتملة",
-        difficultyLabel: "الصعوبة",
-        easy: "سهل",
-        medium: "متوسط",
-        hard: "صعب",
-        clueFound: "تم جمع الدليل بنجاح.",
-        witnessDone: "تم تسجيل أقوال الشاهد.",
-        analysisDone: "كشف التحقيق عن روابط مهمة. يمكنك الآن توجيه الاتهام.",
-        progressStart: "التحقيق بدأ للتو.",
-        progressHalf: "أنت تقترب من الحقيقة.",
-        progressAlmost: "بقي القليل. راجع ما توصلت إليه.",
-        progressFinished: "اكتملت جميع مراحل التحقيق."
+      eyebrow:"وراء كل جريمة حكاية",
+      lead:"اثنتا عشرة قضية وأسرار لا تنتهي ومحقق واحد. هل تستطيع اكتشاف الحقيقة؟",
+      nameLabel:"اسم المحقق",
+      namePlaceholder:"اكتب اسم المحقق...",
+      start:"ابدأ التحقيق",
+      warning:"تحذير: كل دليل مهم، وكل كذبة تترك أثرًا.",
+      confidential:"تحقيق سري",
+      archive:"أرشيف القضايا",
+      detective:"المحقق",
+      chooseCase:"اختر ملف قضية لبدء التحقيق.",
+      activeCase:"القضية الحالية",
+      background:"خلفية القضية",
+      location:"الموقع",
+      date:"التاريخ",
+      difficulty:"الصعوبة",
+      forensics:"قسم الأدلة الجنائية",
+      evidence:"لوحة الأدلة",
+      witnessesLabel:"أقوال الشهود",
+      interrogation:"غرفة الاستجواب",
+      detectiveDesk:"مكتب المحقق",
+      analysis:"تحليل الأدلة",
+      analysisHint:"اجمع الأدلة الخمسة واستجوب الشهود الثلاثة لفتح التحليل.",
+      analyze:"حلل القضية",
+      finalDecision:"القرار النهائي",
+      accusation:"من المسؤول؟",
+      accusationHint:"راجع النتائج ثم اختر مشتبهًا به.",
+      submit:"تأكيد الاتهام النهائي",
+      closed:"أُغلق التحقيق",
+      return:"العودة إلى أرشيف القضايا",
+      footer:"الحقيقة تكمن في التفاصيل.",
+      collect:"اجمع الدليل",
+      collected:"تم الجمع",
+      interview:"استجوب الشاهد",
+      interviewed:"تم الاستجواب",
+      open:"مفتوحة",
+      solved:"تم الحل",
+      complete:"مكتمل",
+      needAll:"اجمع الأدلة الخمسة واستجوب الشهود الثلاثة أولًا.",
+      needAnalysis:"حلل القضية قبل توجيه الاتهام.",
+      chooseSuspect:"اختر مشتبهًا به أولًا.",
+      clueSaved:"تمت إضافة الدليل إلى اللوحة.",
+      witnessSaved:"تم تسجيل أقوال الشاهد.",
+      analysisDone:"اكتمل التحليل. يمكنك الآن توجيه الاتهام.",
+      correct:"تم حل القضية",
+      wrong:"اتهام غير صحيح",
+      realCulprit:"المسؤول الحقيقي هو",
+      congratulations:"عمل رائع أيها المحقق. لقد اكتشفت الحقيقة.",
+      tryAgain:"اتهامك غير صحيح. راجع التفسير بالأسفل.",
+      caseExplanation:"تفسير القضية",
+      noCases:"لقد أكملت القضايا الاثنتي عشرة. عمل رائع."
     }
-};
+  };
 
-function t(key) {
-    return translations[language][key] || key;
-}
+  let lang = "en";
+  let detective = "Detective";
+  let activeCase = 0;
+  let clues = [];
+  let interviews = [];
+  let analyzed = false;
+  let selected = null;
+  let completed = [];
 
-/* ==========================================
-   CASE DATABASE
-========================================== */
+  const suspects = [
+    {name:"Sarah",role:"Housekeeper",ar:"مدبرة المنزل"},
+    {name:"James",role:"Butler",ar:"الخادم الشخصي"},
+    {name:"Daniel",role:"Business Partner",ar:"شريك العمل"},
+    {name:"Victoria",role:"Family Member",ar:"أحد أفراد العائلة"}
+  ];
 
-const suspects = [
-    { name: "Sarah", role: "Housekeeper", roleAr: "مدبرة المنزل" },
-    { name: "James", role: "Butler", roleAr: "الخادم الشخصي" },
-    { name: "Daniel", role: "Business Partner", roleAr: "شريك العمل" },
-    { name: "Victoria", role: "Family Member", roleAr: "أحد أفراد العائلة" }
-];
+  const caseNames = [
+    "The Black Diamond",
+    "The Midnight Murder",
+    "The Missing Heiress",
+    "The Silent Gallery",
+    "The Red Envelope",
+    "The Last Train",
+    "The Forgotten Room",
+    "The Broken Alibi",
+    "The Empty Vault",
+    "The Poisoned Invitation",
+    "The Hidden Witness",
+    "The Final Photograph"
+  ];
 
-const cases = [
+  const namesAr = [
+    "الألماسة السوداء",
+    "جريمة منتصف الليل",
+    "اختفاء الوريثة",
+    "المعرض الصامت",
+    "المظروف الأحمر",
+    "القطار الأخير",
+    "الغرفة المنسية",
+    "العذر الكاذب",
+    "الخزنة الفارغة",
+    "الدعوة الغامضة",
+    "الشاهد الخفي",
+    "الصورة الأخيرة"
+  ];
+
+  const locations = [
+    "Blackwood Mansion",
+    "Raven Hotel",
+    "The Ashford Estate",
+    "Modern Art Museum",
+    "Grand Central Office",
+    "North Station",
+    "Old Manor",
+    "Westbridge Hotel",
+    "City Bank",
+    "The Royal Hotel",
+    "Eastwood District",
+    "Black Lake House"
+  ];
+
+  const locationsAr = [
+    "قصر بلاكوود",
+    "فندق ريفن",
+    "قصر آشفورد",
+    "متحف الفن الحديث",
+    "المكتب المركزي",
+    "محطة الشمال",
+    "القصر القديم",
+    "فندق ويستبريدج",
+    "بنك المدينة",
+    "الفندق الملكي",
+    "منطقة إيستوود",
+    "منزل البحيرة السوداء"
+  ];
+
+  const descriptions = [
+    "A priceless black diamond vanished from a locked room. The security system stopped working, and four people were inside the mansion.",
+    "A businessman was found dead in a hotel suite. The room appeared locked, but the access records contain an unexplained entry.",
+    "A wealthy heiress disappeared without her luggage. Her diary is missing, and her family claims she left voluntarily.",
+    "A valuable painting disappeared during a private museum event. Camera footage contains a suspicious gap.",
+    "Threatening letters were sent to a company director. A red envelope containing private documents was found on his desk.",
+    "A passenger vanished from a train between stations. His seat was empty, but his luggage remained untouched.",
+    "A sealed room was discovered behind a wall. Inside were old photographs and letters revealing a family secret.",
+    "A hotel guest's alibi conflicts with the digital room records. Someone changed the time stamps.",
+    "A bank safe was found empty with no damage. The maintenance log contains a missing page.",
+    "A guest became ill during an exclusive dinner. The seating plan and staff schedule had both been changed.",
+    "A key witness disappeared from an unlocked apartment. Anonymous messages arrived soon after.",
+    "A photographer disappeared after taking an image that allegedly revealed a powerful secret. The memory card is missing."
+  ];
+
+  const descriptionsAr = [
+    "اختفت ألماسة سوداء ثمينة من غرفة مغلقة. توقف نظام الأمن وكان أربعة أشخاص داخل القصر.",
+    "عُثر على رجل أعمال ميتًا في جناح فندقي. بدا المكان مغلقًا، لكن سجلات الدخول تكشف حركة غير مفسرة.",
+    "اختفت وريثة ثرية دون أمتعتها. مذكراتها مفقودة وعائلتها تصر على أنها غادرت بإرادتها.",
+    "اختفت لوحة ثمينة خلال فعالية خاصة بالمتحف. وتحتوي تسجيلات الكاميرات على فجوة مريبة.",
+    "تلقى مدير شركة رسائل تهديد، وعُثر على مظروف أحمر يحتوي مستندات خاصة فوق مكتبه.",
+    "اختفى راكب من قطار بين محطتين. كان مقعده فارغًا بينما ظلت أمتعته في مكانها.",
+    "اكتُشفت غرفة مغلقة خلف جدار، وبداخلها صور ورسائل قديمة تكشف سرًا عائليًا.",
+    "يتعارض عذر أحد نزلاء الفندق مع سجلات الغرف الرقمية. لقد غيّر شخص ما التوقيتات.",
+    "عُثر على خزنة بنك فارغة دون أي تلف. وتحتوي سجلات الصيانة على صفحة مفقودة.",
+    "أصيب أحد الضيوف بوعكة خلال عشاء خاص. وقد تم تغيير مخطط المقاعد وجدول الموظفين.",
+    "اختفى شاهد مهم من شقة تُرك بابها مفتوحًا. ووصلت رسائل مجهولة بعد ذلك.",
+    "اختفى مصور بعد التقاط صورة يُقال إنها تكشف سرًا خطيرًا. وبطاقة الذاكرة مفقودة."
+  ];
+
+  const culprit = [
+    "Daniel", "James", "Victoria", "Sarah",
+    "Daniel", "James", "Victoria", "Sarah",
+    "Sarah", "James", "Victoria", "Daniel"
+  ];
+
+  const explanations = [
+    "Daniel had access to the security system and used a copied key. The altered access log connects him to the theft.",
+    "James had staff access to the floor. A record places him near the suite despite his statement.",
+    "Victoria knew about the heiress's plans and concealed the final diary page.",
+    "Sarah knew the cleaning schedule and used the camera maintenance gap to enter the gallery.",
+    "Daniel accessed the private printer and left a partial fingerprint on the envelope.",
+    "James had access to restricted staff areas and hid the passenger's movements.",
+    "Victoria knew the room existed and altered the family archive to hide its contents.",
+    "Sarah changed the digital record to support an alibi that the original log disproves.",
+    "Sarah used maintenance access to enter the restricted vault area.",
+    "James changed the seating plan and staff schedule before the dinner.",
+    "Victoria sent the anonymous messages to stop the witness from revealing her secret.",
+    "Daniel removed the original memory card to conceal what the photograph showed."
+  ];
+
+  const explanationsAr = [
+    "كان دانيال يستطيع الوصول إلى نظام الأمن واستخدم نسخة من المفتاح. ويربطه سجل الدخول المعدل بالسرقة.",
+    "كان جيمس يملك صلاحية دخول الطابق. ويضعه أحد السجلات قرب الجناح رغم أقواله.",
+    "كانت فيكتوريا تعرف خطط الوريثة وأخفت الصفحة الأخيرة من المذكرات.",
+    "كانت سارة تعرف جدول التنظيف واستغلت توقف الكاميرا لدخول المعرض.",
+    "دخل دانيال إلى الطابعة الخاصة وترك بصمة جزئية على المظروف.",
+    "كان جيمس يستطيع دخول مناطق الموظفين المحظورة وأخفى تحركات الراكب.",
+    "كانت فيكتوريا تعرف بوجود الغرفة وعدلت أرشيف العائلة لإخفاء محتوياتها.",
+    "غيّرت سارة السجل الرقمي لدعم عذر تكذبه النسخة الأصلية.",
+    "استغلت سارة صلاحيات الصيانة لدخول منطقة الخزنة المحظورة.",
+    "غيّر جيمس مخطط المقاعد وجدول الموظفين قبل العشاء.",
+    "أرسلت فيكتوريا الرسائل المجهولة لمنع الشاهد من كشف سرها.",
+    "أزال دانيال بطاقة الذاكرة الأصلية لإخفاء ما تكشفه الصورة."
+  ];
+
+  const facts = [
+    [
+      "A fingerprint was found on the display case.",
+      "The security system was manually disabled.",
+      "A piece of black fabric was found by the window.",
+      "The room key had been copied.",
+      "A deleted message was recovered."
+    ],
+    [
+      "A glass was left on the desk.",
+      "The access log showed an unusual entry.",
+      "A torn receipt was found nearby.",
+      "The room clock had stopped.",
+      "A witness heard an argument."
+    ],
+    [
+      "The diary's last page was torn out.",
+      "A suitcase was hidden in storage.",
+      "A phone call was made shortly before.",
+      "A photograph was removed.",
+      "A car was seen leaving the estate."
+    ],
+    [
+      "A cleaning cart stood by the gallery.",
+      "The frame was damaged.",
+      "The camera showed an empty hall.",
+      "A glove was found behind a display.",
+      "A delivery record was altered."
+    ],
+    [
+      "A partial fingerprint marked the envelope.",
+      "The printer log showed a private file.",
+      "A confidential email was opened.",
+      "A handwritten note was found.",
+      "The visitor record was changed."
+    ],
+    [
+      "A ticket was found under the seat.",
+      "A watch was left behind.",
+      "A staff door opened unexpectedly.",
+      "A witness heard a strange conversation.",
+      "A hidden note was inside the luggage."
+    ],
+    [
+      "A photograph had been cut in half.",
+      "Dust showed recent movement.",
+      "A letter had a hidden signature.",
+      "A key was inside a book.",
+      "A family record had been altered."
+    ],
+    [
+      "A timestamp did not match the original.",
+      "A room key was used twice.",
+      "A witness changed their statement.",
+      "A service lift was activated.",
+      "A receipt proved a different location."
+    ],
+    [
+      "The safe had no visible damage.",
+      "A maintenance record was incomplete.",
+      "A keycard was used unexpectedly.",
+      "A security report was missing.",
+      "A fingerprint was found on the safe."
+    ],
+    [
+      "The seating plan was changed.",
+      "A suspicious invitation was found.",
+      "A staff schedule had been edited.",
+      "A glass was moved.",
+      "A witness noticed an unusual exchange."
+    ],
+    [
+      "An anonymous message was received.",
+      "The apartment door showed no damage.",
+      "A notebook was missing.",
+      "A vehicle was seen nearby.",
+      "A deleted contact was recovered."
+    ],
+    [
+      "A camera memory card was missing.",
+      "A photograph was found damaged.",
+      "A private message was recovered.",
+      "A visitor was recorded nearby.",
+      "A hidden laptop file was discovered."
+    ]
+  ];
+
+  const factsAr = [
+    [
+      "عُثر على بصمة على صندوق العرض.",
+      "تم إيقاف نظام الأمن يدويًا.",
+      "وُجدت قطعة قماش سوداء قرب النافذة.",
+      "تم نسخ مفتاح الغرفة.",
+      "تم استرجاع رسالة محذوفة."
+    ],
+    [
+      "تُرك كوب فوق المكتب.",
+      "أظهر سجل الدخول حركة غير معتادة.",
+      "عُثر على إيصال ممزق.",
+      "توقفت ساعة الغرفة.",
+      "سمع شاهد شجارًا."
+    ],
+    [
+      "مُزقت الصفحة الأخيرة من المذكرات.",
+      "أُخفيت حقيبة في المخزن.",
+      "أُجريت مكالمة قبل الاختفاء.",
+      "أُزيلت صورة من الغرفة.",
+      "شوهدت سيارة تغادر القصر."
+    ],
+    [
+      "عربة تنظيف كانت قرب المعرض.",
+      "تضرر إطار اللوحة.",
+      "أظهرت الكاميرا ممرًا فارغًا.",
+      "وُجد قفاز خلف أحد المعروضات.",
+      "تم تعديل سجل تسليم."
+    ],
+    [
+      "تركت بصمة جزئية على المظروف.",
+      "أظهر سجل الطابعة ملفًا خاصًا.",
+      "تم فتح بريد سري.",
+      "عُثر على ملاحظة مكتوبة.",
+      "تم تغيير سجل الزوار."
+    ],
+    [
+      "عُثر على تذكرة أسفل المقعد.",
+      "تُركت ساعة خلف الراكب.",
+      "فُتح باب الموظفين بشكل غير متوقع.",
+      "سمع شاهد محادثة غريبة.",
+      "وُجدت ملاحظة مخفية داخل الأمتعة."
+    ],
+    [
+      "قُطعت صورة إلى نصفين.",
+      "كشف الغبار عن حركة حديثة.",
+      "احتوت رسالة على توقيع مخفي.",
+      "وُجد مفتاح داخل كتاب.",
+      "تم تعديل سجل عائلي."
+    ],
+    [
+      "لم يتطابق التوقيت مع النسخة الأصلية.",
+      "استُخدم مفتاح الغرفة مرتين.",
+      "غيّر شاهد أقواله.",
+      "تم تشغيل مصعد الخدمة.",
+      "أثبت إيصال وجودًا في مكان آخر."
+    ],
+    [
+      "لم يظهر تلف على الخزنة.",
+      "كان سجل الصيانة غير مكتمل.",
+      "استُخدمت بطاقة دخول بشكل غير متوقع.",
+      "اختفى تقرير أمني.",
+      "عُثر على بصمة على الخزنة."
+    ],
+    [
+      "تم تغيير مخطط المقاعد.",
+      "عُثر على دعوة مريبة.",
+      "تم تعديل جدول الموظفين.",
+      "تم نقل كوب من مكانه.",
+      "لاحظ شاهد تبادلًا غير معتاد."
+    ],
+    [
+      "وصلت رسالة مجهولة.",
+      "لم يظهر تلف على باب الشقة.",
+      "اختفى دفتر ملاحظات.",
+      "شوهدت سيارة بالقرب من المكان.",
+      "تم استرجاع جهة اتصال محذوفة."
+    ],
+    [
+      "فُقدت بطاقة ذاكرة الكاميرا.",
+      "عُثر على صورة تالفة.",
+      "تم استرجاع رسالة خاصة.",
+      "سُجل وجود زائر بالقرب من المنزل.",
+      "اكتُشف ملف مخفي على حاسوب."
+    ]
+  ];
+
+  const witnessData = [
     {
-        name: "The Black Diamond",
-        nameAr: "الألماسة السوداء",
-        type: "THEFT",
-        location: "Blackwood Mansion",
-        locationAr: "قصر بلاكوود",
-        date: "October 14, 2026",
-        difficulty: "MEDIUM",
-        image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200",
-        description: "A priceless black diamond has disappeared from a locked room inside Blackwood Mansion. The security system stopped working for several minutes. Four people were inside the mansion. Nobody admits seeing anything suspicious.",
-        descriptionAr: "اختفت ألماسة سوداء لا تقدر بثمن من غرفة مغلقة داخل قصر بلاكوود. توقف نظام الأمن عن العمل لعدة دقائق. كان هناك أربعة أشخاص داخل القصر، ولا يعترف أحد برؤية أي شيء مريب.",
-        culprit: "Daniel",
-        explanation: "Daniel had access to the security system through his business partnership with the owner. He created the blackout, entered the diamond room, and used a copied key to make the theft appear impossible.",
-        explanationAr: "كان دانيال يستطيع الوصول إلى نظام الأمن بسبب شراكته التجارية مع صاحب القصر. تسبب في انقطاع الكهرباء ودخل غرفة الألماسة باستخدام نسخة من المفتاح.",
-        facts: [
-            "A fingerprint was discovered on the display case.",
-            "The security system was manually disabled.",
-            "A small piece of black fabric was found near the window.",
-            "The room key was copied without authorization.",
-            "A suspicious message was deleted from the security computer."
-        ]
+      name:"Sarah",
+      role:"Housekeeper",
+      ar:"مدبرة المنزل",
+      say:"I was in the main hallway. I noticed someone leaving, but I could not see the face.",
+      sayAr:"كنت في الممر الرئيسي. لاحظت شخصًا يغادر، لكنني لم أتمكن من رؤية وجهه."
     },
     {
-        name: "The Midnight Murder",
-        nameAr: "جريمة منتصف الليل",
-        type: "MURDER",
-        location: "Raven Hotel",
-        locationAr: "فندق ريفن",
-        date: "November 2, 2026",
-        difficulty: "HARD",
-        image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200",
-        description: "A famous businessman was found dead in his hotel suite. The door was locked from the inside, and the security cameras recorded nothing unusual. Three guests and one employee had access to the floor.",
-        descriptionAr: "عُثر على رجل أعمال مشهور ميتًا داخل جناحه بالفندق. كان الباب مغلقًا من الداخل ولم تسجل كاميرات الأمن أي شيء غير عادي.",
-        culprit: "James",
-        explanation: "James used his employee access to enter the suite before the incident. He later manipulated the room to make it look impossible for anyone to enter.",
-        explanationAr: "استغل جيمس صلاحياته كموظف لدخول الجناح قبل وقوع الحادث، ثم حاول جعل الغرفة تبدو وكأن لا أحد يستطيع دخولها.",
-        facts: [
-            "A glass was found on the desk.",
-            "The hotel access records showed an unusual entry.",
-            "A torn receipt was found in the hallway.",
-            "The room clock had stopped unexpectedly.",
-            "A witness remembered hearing an argument."
-        ]
+      name:"James",
+      role:"Butler",
+      ar:"الخادم الشخصي",
+      say:"I was serving the guests. I heard an argument shortly before the incident.",
+      sayAr:"كنت أخدم الضيوف. سمعت شجارًا قبل الحادث بقليل."
     },
     {
-        name: "The Missing Heiress",
-        nameAr: "اختفاء الوريثة",
-        type: "DISAPPEARANCE",
-        location: "The Ashford Estate",
-        locationAr: "قصر أشford",
-        date: "September 8, 2026",
-        difficulty: "HARD",
-        image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1200",
-        description: "A wealthy heiress disappeared without taking her belongings. Her bedroom was untouched, but her personal diary was missing. Her family insists she left voluntarily.",
-        descriptionAr: "اختفت وريثة ثرية دون أن تأخذ متعلقاتها. كانت غرفتها كما هي، لكن مذكراتها الشخصية اختفت. تصر عائلتها على أنها غادرت بإرادتها.",
-        culprit: "Victoria",
-        explanation: "Victoria knew about the heiress's secret plans and hid important information from the investigation to protect her own interests.",
-        explanationAr: "كانت فيكتوريا تعرف خطط الوريثة السرية وأخفت معلومات مهمة عن التحقيق لحماية مصالحها.",
-        facts: [
-            "The diary's last page was torn out.",
-            "A suitcase was found hidden in a storage room.",
-            "A phone call was made shortly before the disappearance.",
-            "A photograph was removed from the bedroom.",
-            "A vehicle was seen leaving the estate."
-        ]
-    },
-    {
-        name: "The Silent Gallery",
-        nameAr: "المعرض الصامت",
-        type: "ART THEFT",
-        location: "Modern Art Museum",
-        locationAr: "متحف الفن الحديث",
-        date: "August 19, 2026",
-        difficulty: "MEDIUM",
-        image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200",
-        description: "A valuable painting disappeared during a private museum event. The gallery was monitored, but the camera footage contains a strange gap.",
-        descriptionAr: "اختفت لوحة فنية ثمينة خلال فعالية خاصة في المتحف. كانت القاعة مراقبة، لكن تسجيلات الكاميرات تحتوي على فجوة غريبة.",
-        culprit: "Sarah",
-        explanation: "Sarah used her cleaning schedule to enter the gallery unnoticed. She knew exactly when the security team changed shifts.",
-        explanationAr: "استغلت سارة مواعيد التنظيف لدخول القاعة دون أن يلاحظها أحد، وكانت تعرف مواعيد تغيير أفراد الأمن.",
-        facts: [
-            "A cleaning cart was left near the gallery.",
-            "The painting frame was damaged.",
-            "A security camera recorded an empty hallway.",
-            "A glove was discovered behind a display.",
-            "A delivery record contained false information."
-        ]
-    },
-    {
-        name: "The Red Envelope",
-        nameAr: "المظروف الأحمر",
-        type: "BLACKMAIL",
-        location: "Grand Central Office",
-        locationAr: "المكتب المركزي",
-        date: "July 11, 2026",
-        difficulty: "HARD",
-        image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200",
-        description: "An anonymous person has been sending threatening letters to a company director. A red envelope containing private documents was discovered on his desk.",
-        descriptionAr: "يرسل شخص مجهول رسائل تهديد إلى مدير شركة. عُثر على مظروف أحمر يحتوي على مستندات خاصة فوق مكتبه.",
-        culprit: "Daniel",
-        explanation: "Daniel used confidential business information to pressure the director. The evidence links him to the red envelope.",
-        explanationAr: "استخدم دانيال معلومات تجارية سرية للضغط على المدير، وتربطه الأدلة بالمظروف الأحمر.",
-        facts: [
-            "The envelope contained a partial fingerprint.",
-            "A printer log showed an unusual document.",
-            "A private email was accessed.",
-            "A handwritten note was found.",
-            "A visitor record was altered."
-        ]
-    },
-    {
-        name: "The Last Train",
-        nameAr: "القطار الأخير",
-        type: "MYSTERY",
-        location: "North Station",
-        locationAr: "محطة الشمال",
-        date: "December 5, 2026",
-        difficulty: "MEDIUM",
-        image: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1200",
-        description: "A passenger vanished from a train that never stopped between stations. His seat was empty when the train arrived, and his luggage remained untouched.",
-        descriptionAr: "اختفى أحد الركاب من قطار لم يتوقف بين المحطات. كان مقعده فارغًا عند وصول القطار، بينما ظلت أمتعته في مكانها.",
-        culprit: "James",
-        explanation: "James had access to the train's restricted staff areas and concealed the passenger's movements from the investigation.",
-        explanationAr: "كان جيمس يستطيع دخول مناطق الموظفين المحظورة في القطار، وأخفى معلومات عن تحركات الراكب.",
-        facts: [
-            "A ticket was found under the seat.",
-            "The passenger's watch was left behind.",
-            "A staff door was opened unexpectedly.",
-            "A witness reported a strange conversation.",
-            "The passenger's luggage contained a hidden note."
-        ]
-    },
-    {
-        name: "The Forgotten Room",
-        nameAr: "الغرفة المنسية",
-        type: "MYSTERY",
-        location: "Old Manor",
-        locationAr: "القصر القديم",
-        date: "June 21, 2026",
-        difficulty: "HARD",
-        image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1200",
-        description: "A sealed room was discovered behind a wall in an abandoned manor. Inside were old photographs, letters, and evidence of a family secret.",
-        descriptionAr: "اكتُشفت غرفة مغلقة خلف أحد جدران قصر مهجور. احتوت الغرفة على صور قديمة ورسائل وأدلة على سر عائلي.",
-        culprit: "Victoria",
-        explanation: "Victoria knew the room existed and deliberately hid its contents to protect a family secret.",
-        explanationAr: "كانت فيكتوريا تعرف بوجود الغرفة وأخفت محتوياتها عمدًا لحماية سر عائلي.",
-        facts: [
-            "A photograph had been cut in half.",
-            "Dust patterns showed recent movement.",
-            "A letter contained a hidden signature.",
-            "A key was found inside a book.",
-            "An old family record had been altered."
-        ]
-    },
-    {
-        name: "The Broken Alibi",
-        nameAr: "العذر الكاذب",
-        type: "FRAUD",
-        location: "Silver Tower",
-        locationAr: "برج سيلفر",
-        date: "May 3, 2026",
-        difficulty: "MEDIUM",
-        image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200",
-        description: "Millions of dollars disappeared from a company account. The finance director claims the transaction happened while he was away, but the digital records suggest otherwise.",
-        descriptionAr: "اختفت ملايين الدولارات من حساب شركة. يدعي المدير المالي أن التحويل حدث أثناء غيابه، لكن السجلات الرقمية تشير إلى عكس ذلك.",
-        culprit: "Daniel",
-        explanation: "Daniel altered financial records and created a false timeline to hide the unauthorized transfer.",
-        explanationAr: "غيّر دانيال السجلات المالية وأنشأ تسلسلًا زمنيًا مزيفًا لإخفاء التحويل غير المصرح به.",
-        facts: [
-            "A suspicious transaction was discovered.",
-            "The computer login time was unusual.",
-            "A printed financial report was altered.",
-            "A security badge was used after hours.",
-            "An email contained contradictory information."
-        ]
-    },
-    {
-        name: "The Empty Safe",
-        nameAr: "الخزنة الفارغة",
-        type: "THEFT",
-        location: "Westbridge Bank",
-        locationAr: "بنك ويستبريدج",
-        date: "April 17, 2026",
-        difficulty: "EASY",
-        image: "https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?w=1200",
-        description: "A bank safe was found empty during a routine inspection. There was no sign of forced entry, and the official access records appear normal.",
-        descriptionAr: "عُثر على خزنة بنك فارغة أثناء فحص دوري. لم توجد علامات اقتحام، وتبدو سجلات الدخول الرسمية طبيعية.",
-        culprit: "Sarah",
-        explanation: "Sarah had access to the restricted area through her maintenance duties and took advantage of the bank's routine procedures.",
-        explanationAr: "استغلت سارة إمكانية دخولها إلى المنطقة المحظورة بسبب عملها في الصيانة.",
-        facts: [
-            "The safe showed no visible damage.",
-            "A maintenance record was incomplete.",
-            "A keycard was used unexpectedly.",
-            "A security report was missing.",
-            "A fingerprint was found on the safe."
-        ]
-    },
-    {
-        name: "The Poisoned Invitation",
-        nameAr: "الدعوة الغامضة",
-        type: "SABOTAGE",
-        location: "The Royal Hotel",
-        locationAr: "الفندق الملكي",
-        date: "March 12, 2026",
-        difficulty: "HARD",
-        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200",
-        description: "During an exclusive dinner, a guest suddenly became seriously ill. Investigators discovered that someone had tampered with the event arrangements.",
-        descriptionAr: "خلال عشاء خاص، أصيب أحد الضيوف بوعكة صحية مفاجئة. اكتشف المحققون أن شخصًا ما عبث بترتيبات الحفل.",
-        culprit: "James",
-        explanation: "James controlled the event arrangements and changed important details without authorization.",
-        explanationAr: "كان جيمس مسؤولًا عن ترتيبات الحفل وغيّر تفاصيل مهمة دون إذن.",
-        facts: [
-            "The seating plan was changed.",
-            "A suspicious invitation was discovered.",
-            "A staff schedule had been edited.",
-            "A glass was moved from its original place.",
-            "A witness noticed an unusual exchange."
-        ]
-    },
-    {
-        name: "The Hidden Witness",
-        nameAr: "الشاهد الخفي",
-        type: "KIDNAPPING",
-        location: "Eastwood District",
-        locationAr: "منطقة إيستوود",
-        date: "February 9, 2026",
-        difficulty: "HARD",
-        image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200",
-        description: "A key witness in a major investigation has disappeared. Their apartment was left unlocked, and a series of anonymous messages arrived shortly afterward.",
-        descriptionAr: "اختفى شاهد رئيسي في تحقيق كبير. تُركت شقته مفتوحة، ووصلت سلسلة من الرسائل المجهولة بعد ذلك بوقت قصير.",
-        culprit: "Victoria",
-        explanation: "Victoria had information that could damage her reputation and tried to prevent the witness from speaking.",
-        explanationAr: "كانت فيكتوريا تمتلك معلومات قد تضر بسمعتها، وحاولت منع الشاهد من التحدث.",
-        facts: [
-            "An anonymous message was received.",
-            "The apartment door showed no damage.",
-            "A notebook was missing.",
-            "A vehicle was seen nearby.",
-            "A phone contained a deleted contact."
-        ]
-    },
-    {
-        name: "The Final Photograph",
-        nameAr: "الصورة الأخيرة",
-        type: "MURDER",
-        location: "Black Lake House",
-        locationAr: "منزل البحيرة السوداء",
-        date: "January 6, 2026",
-        difficulty: "HARD",
-        image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1200",
-        description: "A photographer was found dead after taking a photograph that allegedly revealed a powerful secret. The original photograph has disappeared.",
-        descriptionAr: "عُثر على مصور ميتًا بعد التقاط صورة قيل إنها تكشف سرًا خطيرًا. اختفت الصورة الأصلية.",
-        culprit: "Daniel",
-        explanation: "Daniel was connected to the secret shown in the photograph. He removed the original image and attempted to hide his connection to the incident.",
-        explanationAr: "كان دانيال مرتبطًا بالسر الذي ظهر في الصورة. أزال الصورة الأصلية وحاول إخفاء علاقته بالحادث.",
-        facts: [
-            "A camera memory card was missing.",
-            "A photograph was found damaged.",
-            "A private message was recovered.",
-            "A visitor was recorded near the house.",
-            "A hidden file was discovered on a laptop."
-        ]
+      name:"Victoria",
+      role:"Family member",
+      ar:"أحد أفراد العائلة",
+      say:"I know everyone here. Someone is hiding something, but I cannot say who.",
+      sayAr:"أعرف الجميع هنا. هناك شخص يخفي شيئًا، لكن لا أستطيع تحديده."
     }
-];
+  ];
 
-/* ==========================================
-   CLUE AND WITNESS TEMPLATES
-========================================== */
+  const t = (key) => text[lang][key] || key;
 
-const clueImages = [
-    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600",
-    "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600",
-    "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600",
-    "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600",
-    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600"
-];
-
-const clueTitles = [
-    "Physical Evidence",
-    "Security Record",
-    "Unusual Object",
-    "Hidden Information",
-    "Critical Discovery"
-];
-
-const clueTitlesAr = [
-    "دليل مادي",
-    "سجل أمني",
-    "غرض مريب",
-    "معلومات مخفية",
-    "اكتشاف مهم"
-];
-
-const witnessStatements = [
-    {
-        name: "Sarah",
-        role: "Housekeeper",
-        roleAr: "مدبرة المنزل",
-        statement: "I was working in the main hallway. I noticed someone leaving the area, but I could not see their face clearly.",
-        statementAr: "كنت أعمل في الممر الرئيسي. لاحظت شخصًا يغادر المكان، لكنني لم أتمكن من رؤية وجهه بوضوح."
-    },
-    {
-        name: "James",
-        role: "Butler",
-        roleAr: "الخادم الشخصي",
-        statement: "I was serving the guests. I remember hearing an argument shortly before the incident.",
-        statementAr: "كنت أخدم الضيوف. أتذكر أنني سمعت شجارًا قبل الحادث بقليل."
-    },
-    {
-        name: "Victoria",
-        role: "Family Member",
-        roleAr: "أحد أفراد العائلة",
-        statement: "I know everyone in this building. Someone is definitely hiding something, but I cannot tell you who.",
-        statementAr: "أعرف كل من في هذا المبنى. هناك شخص يخفي شيئًا بالتأكيد، لكن لا أستطيع إخبارك من هو."
-    }
-];
-
-/* ==========================================
-   START GAME
-========================================== */
-
-startButton.addEventListener("click", () => {
-    const nameInput = document.getElementById("detectiveName");
-
-    detective = nameInput.value.trim() || "Detective";
-
-    document.getElementById("playerName").textContent = detective;
-
-    introScreen.style.display = "none";
-    endScreen.style.display = "none";
-    gameScreen.style.display = "block";
-
-    renderCaseArchive();
-    loadCase(0);
-
-    window.scrollTo(0, 0);
-});
-
-/* ==========================================
-   LANGUAGE SWITCH
-========================================== */
-
-function setLanguage(lang) {
-    language = lang;
-
-    document.body.dir = lang === "ar" ? "rtl" : "ltr";
+  function applyLanguage() {
     document.documentElement.lang = lang;
+    document.body.dir = lang === "ar" ? "rtl" : "ltr";
 
-    document.getElementById("startButton").textContent = t("start");
-    document.getElementById("detectiveName").placeholder = t("enterName");
-
-    if (gameScreen.style.display !== "none") {
-        renderCaseArchive();
-        loadCase(currentCaseIndex);
-    }
-}
-
-/* ==========================================
-   CASE ARCHIVE
-========================================== */
-
-function renderCaseArchive() {
-    const caseList = document.getElementById("caseList");
-
-    caseList.innerHTML = "";
-
-    cases.forEach((crime, index) => {
-        const button = document.createElement("button");
-
-        const caseName = language === "ar" ? crime.nameAr : crime.name;
-
-        button.innerHTML = `
-            <strong>CASE #${String(index + 1).padStart(2, "0")}</strong>
-            <br><br>
-            ${caseName}
-            <br>
-            <small>${completedCases.includes(index) ? t("completed") : crime.type}</small>
-        `;
-
-        if (index === currentCaseIndex) {
-            button.classList.add("active");
-        }
-
-        button.addEventListener("click", () => {
-            loadCase(index);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-
-        caseList.appendChild(button);
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.dataset.i18n;
+      if (text[lang][k]) el.textContent = text[lang][k];
     });
-}
 
-/* ==========================================
-   LOAD CASE
-========================================== */
+    $("detectiveName").placeholder = t("namePlaceholder");
 
-function loadCase(index) {
-    currentCaseIndex = index;
+    document.querySelectorAll(".lang-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.lang === lang);
+    });
 
-    selectedSuspect = null;
-    collectedClues = [];
-    interviewedWitnesses = [];
+    if (!$("gameScreen").hidden) renderCase();
+  }
+
+  function renderArchive() {
+    $("caseList").innerHTML = "";
+
+    caseNames.forEach((name, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "case-choice" + (i === activeCase ? " active" : "");
+
+      b.innerHTML = `
+        <small>CASE FILE #${String(i + 1).padStart(2, "0")}</small>
+        <strong>${lang === "ar" ? namesAr[i] : name}</strong>
+        <br>
+        <small>${completed.includes(i) ? t("solved") : "CONFIDENTIAL"}</small>
+      `;
+
+      b.addEventListener("click", () => {
+        activeCase = i;
+        resetCase();
+        renderCase();
+        window.scrollTo({top:0, behavior:"smooth"});
+      });
+
+      $("caseList").appendChild(b);
+    });
+  }
+
+  function resetCase() {
+    clues = [];
+    interviews = [];
     analyzed = false;
+    selected = null;
 
-    const crime = cases[index];
+    $("interviewResult").textContent = "";
+    $("analysisResult").textContent = "";
+    $("finalResult").textContent = "";
+  }
 
-    document.getElementById("gameTitle").textContent =
-        `CASE #${String(index + 1).padStart(2, "0")}`;
+  function renderCase() {
+    const i = activeCase;
 
-    document.getElementById("caseName").textContent =
-        language === "ar" ? crime.nameAr : crime.name;
+    $("caseName").textContent =
+      lang === "ar" ? namesAr[i] : caseNames[i];
 
-    document.getElementById("caseImage").src = crime.image;
+    $("caseDescription").textContent =
+      lang === "ar" ? descriptionsAr[i] : descriptions[i];
 
-    document.getElementById("caseDescription").textContent =
-        language === "ar" ? crime.descriptionAr : crime.description;
+    $("caseLocation").textContent =
+      lang === "ar" ? locationsAr[i] : locations[i];
 
-    document.getElementById("caseLocation").textContent =
-        language === "ar" ? crime.locationAr : crime.location;
+    $("caseDate").textContent =
+      `${["October 14","November 2","September 8","August 19","July 11","December 5","June 21","May 17","April 3","March 12","February 9","January 6"][i]}, 2026`;
 
-    document.getElementById("caseDate").textContent = crime.date;
+    $("caseDifficulty").textContent =
+      i % 3 === 0 ? "MEDIUM" : i % 3 === 1 ? "HARD" : "EASY";
 
-    document.getElementById("caseDifficulty").textContent =
-        language === "ar"
-            ? t(crime.difficulty.toLowerCase())
-            : crime.difficulty;
+    $("caseStatus").textContent =
+      completed.includes(i) ? t("solved") : t("open");
 
-    document.getElementById("caseStatus").textContent =
-        completedCases.includes(index) ? t("closed") : t("open");
+    $("caseImage").src =
+      `https://images.unsplash.com/${[
+        "photo-1518709268805-4e9042af9f23",
+        "photo-1519608487953-e999c86e7455",
+        "photo-1511818966892-d7d671e672a2",
+        "photo-1579783902614-a3fb3927b6a5",
+        "photo-1497366754035-f200968a6e72",
+        "photo-1474487548417-781cb71495f3"
+      ][i % 6]}?auto=format&fit=crop&w=1200&q=80`;
 
-    document.getElementById("caseStatus").className =
-        completedCases.includes(index) ? "status solved" : "status";
-
-    document.getElementById("interviewResult").innerHTML = "";
-    document.getElementById("analysisResult").innerHTML = "";
-    document.getElementById("finalResult").innerHTML = "";
-
-    document.getElementById("analyzeButton").disabled = false;
-    document.getElementById("accuseButton").disabled = false;
-
-    renderEvidence();
+    renderArchive();
+    renderClues();
     renderWitnesses();
     renderSuspects();
     updateProgress();
-    renderCaseArchive();
+  }
 
-    document.querySelectorAll(".panel").forEach(panel => {
-        panel.style.display = "block";
-    });
-}
+  function renderClues() {
+    $("evidenceList").innerHTML = "";
 
-/* ==========================================
-   EVIDENCE BOARD
-========================================== */
+    facts[activeCase].forEach((fact, i) => {
+      const card = document.createElement("article");
+      card.className = "evidence-card";
 
-function renderEvidence() {
-    const crime = cases[currentCaseIndex];
-    const evidenceList = document.getElementById("evidenceList");
+      const label = lang === "ar"
+        ? ["دليل مادي","سجل أمني","غرض مريب","معلومات مخفية","اكتشاف مهم"][i]
+        : ["Physical Evidence","Security Record","Unusual Object","Hidden Information","Critical Discovery"][i];
 
-    evidenceList.innerHTML = "";
+      card.innerHTML = `
+        <img src="https://images.unsplash.com/${
+          [
+            "photo-1455390582262-044cdead277a",
+            "photo-1516321318423-f06f85e504b3",
+            "photo-1500530855697-b586d89ba3ee",
+            "photo-1517248135467-4c7edcad34c4",
+            "photo-1497366754035-f200968a6e72"
+          ][i]
+        }?auto=format&fit=crop&w=500&q=70" alt="Evidence">
+        <h3>${label} #${i + 1}</h3>
+        <p>${lang === "ar" ? factsAr[activeCase][i] : fact}</p>
+      `;
 
-    crime.facts.forEach((fact, index) => {
-        const collected = collectedClues.includes(index);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = clues.includes(i) ? t("collected") : t("collect");
+      b.disabled = clues.includes(i);
 
-        const title = language === "ar"
-            ? clueTitlesAr[index]
-            : clueTitles[index];
+      b.addEventListener("click", () => {
+        if (!clues.includes(i)) clues.push(i);
 
-        const card = document.createElement("div");
+        $("interviewResult").textContent = t("clueSaved");
 
-        card.className = "evidence-card" + (collected ? " collected" : "");
+        renderClues();
+        updateProgress();
+      });
 
-        card.innerHTML = `
-            <img src="${clueImages[index]}" alt="Evidence ${index + 1}">
-            <h3>${title} #${index + 1}</h3>
-            <p>${fact}</p>
-            <button ${collected ? "disabled" : ""}>
-                ${collected ? t("collected") : t("collect")}
-            </button>
-        `;
-
-        const button = card.querySelector("button");
-
-        button.addEventListener("click", () => {
-            if (collectedClues.includes(index)) return;
-
-            collectedClues.push(index);
-
-            renderEvidence();
-            updateProgress();
-
-            document.getElementById("interviewResult").textContent =
-                t("clueFound");
-        });
-
-        evidenceList.appendChild(card);
+      card.appendChild(b);
+      $("evidenceList").appendChild(card);
     });
 
-    document.getElementById("evidenceCount").textContent =
-        `${collectedClues.length} / 5`;
-}
+    $("evidenceCount").textContent = `${clues.length} / 5`;
+  }
 
-/* ==========================================
-   WITNESS INTERROGATION
-========================================== */
+  function renderWitnesses() {
+    $("witnessList").innerHTML = "";
 
-function renderWitnesses() {
-    const witnessList = document.getElementById("witnessList");
+    witnessData.forEach((w, i) => {
+      const done = interviews.includes(i);
 
-    witnessList.innerHTML = "";
+      const card = document.createElement("article");
+      card.className = "witness-card";
 
-    witnessStatements.forEach((witness, index) => {
-        const interviewed = interviewedWitnesses.includes(index);
+      const role = lang === "ar" ? w.ar : w.role;
+      const statement = lang === "ar" ? w.sayAr : w.say;
 
-        const name = language === "ar"
-            ? witness.name
-            : witness.name;
+      card.innerHTML = `
+        <h3>${w.name}</h3>
+        <p>${role}</p>
+        <p>${done ? statement :
+          (lang === "ar"
+            ? "لم يتم تسجيل أقوال الشاهد بعد."
+            : "Witness statement has not been recorded yet.")}</p>
+      `;
 
-        const role = language === "ar"
-            ? witness.roleAr
-            : witness.role;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = done ? t("interviewed") : t("interview");
+      b.disabled = done;
 
-        const statement = language === "ar"
-            ? witness.statementAr
-            : witness.statement;
+      b.addEventListener("click", () => {
+        if (!interviews.includes(i)) interviews.push(i);
 
-        const card = document.createElement("div");
+        $("interviewResult").textContent = `${w.name}: ${statement}`;
 
-        card.className = "witness-card";
+        renderWitnesses();
+        updateProgress();
+      });
 
-        card.innerHTML = `
-            <h3>${name}</h3>
-            <p>${role}</p>
-            <p>${interviewed ? statement : "Witness statement is waiting to be recorded."}</p>
-            <button ${interviewed ? "disabled" : ""}>
-                ${interviewed ? t("interviewed") : t("interview")}
-            </button>
-        `;
-
-        card.querySelector("button").addEventListener("click", () => {
-            if (interviewedWitnesses.includes(index)) return;
-
-            interviewedWitnesses.push(index);
-
-            renderWitnesses();
-            updateProgress();
-
-            document.getElementById("interviewResult").innerHTML = `
-                <h3>${name} - ${role}</h3>
-                <p>${statement}</p>
-            `;
-        });
-
-        witnessList.appendChild(card);
+      card.appendChild(b);
+      $("witnessList").appendChild(card);
     });
 
-    document.getElementById("interviewCount").textContent =
-        `${interviewedWitnesses.length} / 3`;
-}
+    $("interviewCount").textContent = `${interviews.length} / 3`;
+  }
 
-/* ==========================================
-   SUSPECT SELECTION
-========================================== */
+  function renderSuspects() {
+    $("suspectList").innerHTML = "";
 
-function renderSuspects() {
-    const suspectList = document.getElementById("suspectList");
+    suspects.forEach(s => {
+      const b = document.createElement("button");
 
-    suspectList.innerHTML = "";
+      b.type = "button";
+      b.className = "suspect" + (selected === s.name ? " selected" : "");
 
-    suspects.forEach(suspect => {
-        const card = document.createElement("div");
+      b.innerHTML = `
+        <strong>${s.name}</strong>
+        <span>${lang === "ar" ? s.ar : s.role}</span>
+      `;
 
-        card.className = "suspect-card";
+      b.addEventListener("click", () => {
+        selected = s.name;
+        renderSuspects();
+      });
 
-        if (selectedSuspect === suspect.name) {
-            card.classList.add("selected");
-        }
-
-        const role = language === "ar"
-            ? suspect.roleAr
-            : suspect.role;
-
-        card.innerHTML = `
-            <h3>${suspect.name}</h3>
-            <p>${role}</p>
-        `;
-
-        card.addEventListener("click", () => {
-            selectedSuspect = suspect.name;
-            renderSuspects();
-        });
-
-        suspectList.appendChild(card);
+      $("suspectList").appendChild(b);
     });
-}
+  }
 
-/* ==========================================
-   PROGRESS TRACKER
-========================================== */
-
-function updateProgress() {
-    const clueProgress = collectedClues.length;
-    const interviewProgress = interviewedWitnesses.length;
-
-    let percentage = Math.round(
-        ((clueProgress + interviewProgress + (analyzed ? 1 : 0)) / 9) * 100
+  function updateProgress() {
+    const pct = Math.round(
+      (clues.length + interviews.length + (analyzed ? 1 : 0)) / 9 * 100
     );
 
-    document.getElementById("progressBar").style.width =
-        percentage + "%";
+    $("progressBar").style.width = pct + "%";
+    $("progressText").textContent = `${pct}% ${t("complete")}`;
+    $("evidenceCount").textContent = `${clues.length} / 5`;
+    $("interviewCount").textContent = `${interviews.length} / 3`;
+  }
 
-    document.getElementById("progressText").textContent =
-        percentage + "%";
+  // START GAME BUTTON
+  $("startButton").addEventListener("click", () => {
+    detective = $("detectiveName").value.trim() || "Detective";
 
-    document.getElementById("evidenceCount").textContent =
-        `${clueProgress} / 5`;
+    $("playerName").textContent = detective;
 
-    document.getElementById("interviewCount").textContent =
-        `${interviewProgress} / 3`;
+    $("introScreen").hidden = true;
+    $("endScreen").hidden = true;
+    $("gameScreen").hidden = false;
 
-    let message = t("progressStart");
+    activeCase = 0;
 
-    if (percentage >= 30) message = t("progressHalf");
-    if (percentage >= 70) message = t("progressAlmost");
-    if (percentage === 100) message = t("progressFinished");
+    resetCase();
+    renderCase();
 
-    document.getElementById("progressMessage").textContent = message;
-}
+    window.scrollTo(0, 0);
+  });
 
-/* ==========================================
-   ANALYZE CASE
-========================================== */
+  // LANGUAGE BUTTONS
+  document.querySelectorAll(".lang-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      lang = b.dataset.lang;
+      applyLanguage();
+    });
+  });
 
-analyzeButton.addEventListener("click", () => {
-    if (collectedClues.length < 5 || interviewedWitnesses.length < 3) {
-        alert(t("needEvidence"));
-        return;
+  // ANALYZE BUTTON
+  $("analyzeButton").addEventListener("click", () => {
+    if (clues.length !== 5 || interviews.length !== 3) {
+      $("analysisResult").textContent = t("needAll");
+      return;
     }
-
-    if (analyzed) return;
 
     analyzed = true;
 
-    const crime = cases[currentCaseIndex];
-
-    const analysisText = language === "ar"
-        ? `تمت مراجعة الأدلة الخمسة وأقوال الشهود الثلاثة في قضية "${crime.nameAr}". تشير النتائج إلى وجود تناقضات في الروايات، ويجب مقارنة المعلومات قبل اتخاذ القرار النهائي.`
-        : `All five clues and three witness statements have been reviewed in "${crime.name}". The findings reveal contradictions in the accounts. Compare the information carefully before making your final decision.`;
-
-    document.getElementById("analysisResult").innerHTML = `
-        <h3>${t("analysisComplete")}</h3>
-        <p>${analysisText}</p>
-    `;
-
-    analyzeButton.textContent = t("analysisComplete");
-    analyzeButton.disabled = true;
+    $("analysisResult").textContent = t("analysisDone");
 
     updateProgress();
-});
+  });
 
-/* ==========================================
-   FINAL ACCUSATION
-========================================== */
+  // FINAL ACCUSATION BUTTON
+  $("accuseButton").addEventListener("click", () => {
 
-accuseButton.addEventListener("click", () => {
-    if (!selectedSuspect) {
-        alert(t("selectSuspect"));
-        return;
+    if (!selected) {
+      $("finalResult").textContent = t("chooseSuspect");
+      return;
     }
 
-    if (collectedClues.length < 5 || interviewedWitnesses.length < 3) {
-        alert(t("interviewFirst"));
-        return;
+    if (clues.length !== 5 || interviews.length !== 3) {
+      $("finalResult").textContent = t("needAll");
+      return;
     }
 
     if (!analyzed) {
-        alert(t("needAnalysis"));
-        return;
+      $("finalResult").textContent = t("needAnalysis");
+      return;
     }
 
-    const crime = cases[currentCaseIndex];
+    const right = selected === culprit[activeCase];
 
-    const correct = selectedSuspect === crime.culprit;
-
-    if (!completedCases.includes(currentCaseIndex)) {
-        completedCases.push(currentCaseIndex);
+    if (!completed.includes(activeCase)) {
+      completed.push(activeCase);
     }
 
-    gameScreen.style.display = "none";
-    endScreen.style.display = "flex";
+    $("gameScreen").hidden = true;
+    $("endScreen").hidden = false;
 
-    document.getElementById("endTitle").textContent =
-        correct ? t("guilty") : t("innocent");
+    $("endTitle").textContent =
+      right ? t("correct") : t("wrong");
 
-    document.getElementById("endMessage").textContent =
-        correct
-            ? (language === "ar"
-                ? "أحسنت! لقد اكتشفت الحقيقة وأغلقت القضية بنجاح."
-                : "Excellent detective work! You uncovered the truth and solved the case.")
-            : (language === "ar"
-                ? "لم يكن اختيارك صحيحًا. لكن التحقيق كشف هوية المسؤول الحقيقي."
-                : "Your accusation was incorrect. The investigation has revealed the real culprit.");
+    $("endMessage").textContent =
+      right ? t("congratulations") : t("tryAgain");
 
-    const culpritText = language === "ar"
-        ? `${t("culprit")}: ${crime.culprit}`
-        : `${t("culprit")}: ${crime.culprit}`;
-
-    const explanation = language === "ar"
-        ? crime.explanationAr
-        : crime.explanation;
-
-    document.getElementById("caseExplanation").innerHTML = `
-        <h3>${t("explanation")}</h3>
-        <p><strong>${culpritText}</strong></p>
-        <br>
-        <p>${explanation}</p>
+    $("caseExplanation").innerHTML = `
+      <h2>${t("caseExplanation")}</h2>
+      <p><strong>${t("realCulprit")}: ${culprit[activeCase]}</strong></p>
+      <p>${lang === "ar"
+        ? explanationsAr[activeCase]
+        : explanations[activeCase]}</p>
     `;
 
-    document.getElementById("nextCaseButton").textContent = t("return");
-
     window.scrollTo(0, 0);
-});
+  });
 
-/* ==========================================
-   RETURN TO CASE ARCHIVE
-========================================== */
+  // NEXT CASE BUTTON
+  $("nextCaseButton").addEventListener("click", () => {
 
-nextCaseButton.addEventListener("click", () => {
-    endScreen.style.display = "none";
-    gameScreen.style.display = "block";
+    $("endScreen").hidden = true;
+    $("gameScreen").hidden = false;
 
-    renderCaseArchive();
+    const next = caseNames.findIndex(
+      (_, i) => !completed.includes(i)
+    );
 
-    if (completedCases.length === cases.length) {
-        alert(
-            language === "ar"
-                ? "رائع! لقد أكملت القضايا الاثنتي عشرة."
-                : "Congratulations! You completed all 12 cases."
-        );
+    if (next === -1) {
+      alert(t("noCases"));
+
+      $("introScreen").hidden = false;
+      $("gameScreen").hidden = true;
+
+      return;
     }
 
+    activeCase = next;
+
+    resetCase();
+    renderCase();
+
     window.scrollTo(0, 0);
+  });
+
+  // INITIALIZE LANGUAGE
+  applyLanguage();
+
 });
 
-/* ==========================================
-   INITIAL PAGE SETUP
-========================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-    introScreen.style.display = "flex";
-    gameScreen.style.display = "none";
-    endScreen.style.display = "none";
-
-    document.getElementById("startButton").textContent = t("start");
-    document.getElementById("detectiveName").placeholder = t("enterName");
-});
-
-/* ==========================================
-   ERROR HANDLING FOR CASE IMAGES
-========================================== */
-
-document.getElementById("caseImage").addEventListener("error", function() {
-    this.src = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200";
-});
-
+})();
