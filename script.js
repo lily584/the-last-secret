@@ -14,6 +14,12 @@ const screens = [
   "screen-case",
   "screen-settings"
 ];
+if ($("btnCasesMain")) {
+  $("btnCasesMain").addEventListener("click", () => {
+    renderCases();
+    showScreen("screen-cases");
+  });
+}
 
 let language = "en";
 let detectiveName = "Detective";
