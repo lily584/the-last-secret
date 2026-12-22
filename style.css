@@ -1,792 +1,547 @@
-
-/* =========================================
-   THE LAST SECRET - VERSION 3
-   HORROR CRIME INVESTIGATION GAME
-========================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-    --bg: #08090c;
-    --panel: #111318;
-    --panel-light: #191c23;
-    --red: #a30d19;
-    --red-light: #e32636;
-    --text: #eee9e7;
-    --muted: #99969a;
-    --border: #292b33;
-    --gold: #b99b63;
+  --bg: #08090d;
+  --panel: #12151c;
+  --panel2: #191d26;
+  --red: #b51227;
+  --bright: #ef3348;
+  --text: #f3f0ed;
+  --muted: #aaa6a6;
+  --line: #30333d;
+  --gold: #c3a36a;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 0, #291018 0, transparent 45%), var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
 }
 
-/* BACKGROUND */
-
-.background-overlay {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(130, 0, 15, 0.16), transparent 60%),
-        linear-gradient(180deg, #08090c, #0c0d12);
+button, input {
+  font: inherit;
 }
 
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 10;
-    opacity: 0.07;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .05;
+  z-index: 5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* HEADER */
-
-.top-bar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 25px 7%;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    background: rgba(5, 5, 8, 0.65);
-    backdrop-filter: blur(12px);
+.topbar {
+  height: 76px;
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff18;
+  background: #05060999;
+  backdrop-filter: blur(12px);
 }
 
-.logo {
-    font-family: 'Cinzel', serif;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    color: white;
+.brand {
+  font: 700 19px Cinzel, serif;
+  letter-spacing: 3px;
+  color: white;
+  text-decoration: none;
 }
 
-.language-buttons {
-    display: flex;
-    gap: 10px;
+.brand span {
+  color: var(--bright);
 }
 
-.language-buttons button {
-    background: transparent;
-    border: 1px solid #444;
-    color: #ddd;
-    padding: 9px 15px;
-    cursor: pointer;
-    transition: 0.3s;
+.language {
+  display: flex;
+  gap: 8px;
 }
 
-.language-buttons button:hover {
-    background: var(--red);
-    border-color: var(--red);
-    color: white;
+.lang-btn {
+  background: transparent;
+  color: #ddd;
+  border: 1px solid #555;
+  padding: 9px 14px;
+  cursor: pointer;
 }
 
-/* INTRO SCREEN */
-
-.intro-screen {
-    min-height: 100vh;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+.lang-btn.active,
+.lang-btn:hover {
+  background: var(--red);
+  border-color: var(--bright);
 }
 
-.video-background {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    z-index: 0;
-    background: #050507;
+.screen {
+  min-height: 100vh;
 }
 
-.video-background iframe {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    min-width: 100%;
-    min-height: 100%;
-    object-fit: cover;
-    opacity: 0.30;
-    pointer-events: none;
-    filter: grayscale(100%) brightness(0.55);
-    transform: scale(1.2);
+.intro {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 20px 50px;
 }
 
-.intro-screen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background:
-        linear-gradient(90deg, rgba(0,0,0,0.95), rgba(0,0,0,0.35), rgba(0,0,0,0.9)),
-        linear-gradient(0deg, #08090c, transparent 45%);
+.video-wrap,
+.intro-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.video-wrap {
+  overflow: hidden;
+  background: #07070a;
+}
+
+.video-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: .25;
+  pointer-events: none;
+  filter: grayscale(1) brightness(.55);
+  transform: scale(1.25);
+}
+
+.intro-shade {
+  background: linear-gradient(90deg, #050609ed, #05060977, #050609ed), linear-gradient(0deg, var(--bg), transparent 55%);
 }
 
 .intro-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    width: min(750px, 90%);
-    padding: 130px 20px 80px;
-    animation: appear 1.4s ease;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: min(760px, 100%);
+  padding-top: 35px;
 }
 
-.small-title {
-    color: var(--red-light);
-    letter-spacing: 5px;
-    font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 20px;
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--bright);
+  font-weight: 700;
+  margin: 0 0 14px;
 }
 
-.intro-content h1 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(55px, 10vw, 110px);
-    line-height: 1.05;
-    letter-spacing: 5px;
-    font-weight: 700;
-    text-shadow: 0 0 35px rgba(180, 0, 20, 0.35);
+.intro h1,
+.end h1 {
+  font: 800 clamp(52px, 10vw, 104px)/1.02 Cinzel, serif;
+  letter-spacing: 5px;
+  margin: 14px 0;
+  text-shadow: 0 0 40px #c10d2944;
 }
 
-.intro-content h1 span {
-    color: var(--red-light);
+.intro h1 span {
+  color: var(--bright);
 }
 
-.intro-description {
-    max-width: 520px;
-    margin: 25px auto 35px;
-    line-height: 1.9;
-    color: #c1bdc0;
-    font-size: 15px;
+.lead {
+  line-height: 1.9;
+  color: #d1cbca;
+  margin: 24px auto 30px;
 }
 
-#detectiveName {
-    display: block;
-    width: min(380px, 100%);
-    margin: 0 auto 15px;
-    padding: 16px;
-    background: rgba(10, 10, 13, 0.85);
-    border: 1px solid #555;
-    color: white;
-    outline: none;
-    text-align: center;
-    font-size: 14px;
+.intro input {
+  display: block;
+  width: min(390px, 100%);
+  margin: 0 auto 12px;
+  padding: 16px;
+  background: #101116dd;
+  border: 1px solid #65616a;
+  color: white;
+  text-align: center;
+  outline: none;
 }
 
-#detectiveName:focus {
-    border-color: var(--red-light);
-    box-shadow: 0 0 15px rgba(227,38,54,0.2);
+.intro input:focus {
+  border-color: var(--bright);
 }
 
-.warning-text {
-    color: #777;
-    font-size: 11px;
-    margin-top: 22px;
-    letter-spacing: 2px;
+.primary {
+  border: 1px solid var(--bright);
+  background: var(--red);
+  color: white;
+  padding: 15px 25px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .2s;
+  margin-top: 10px;
 }
 
-/* BUTTONS */
-
-.main-button {
-    background: var(--red);
-    color: white;
-    border: 1px solid var(--red-light);
-    padding: 16px 30px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: 0.3s;
-    text-transform: uppercase;
-    margin-top: 15px;
+.primary:hover {
+  background: var(--bright);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px #e3263640;
 }
 
-.main-button:hover {
-    background: var(--red-light);
-    box-shadow: 0 0 30px rgba(227,38,54,0.35);
-    transform: translateY(-3px);
+.primary:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
 }
 
-button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    transform: none;
+.warning {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #999;
+  margin-top: 25px;
 }
 
-/* GAME SCREEN */
-
-.game-screen {
-    width: min(1200px, 92%);
-    margin: auto;
-    padding: 120px 0 60px;
-    animation: appear 0.8s ease;
+.game {
+  width: min(1150px, 92%);
+  margin: auto;
+  padding: 115px 0 50px;
 }
 
-.game-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 30px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 30px;
+.game-heading,
+.case-top,
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
 
-.game-header h1 {
-    font-family: 'Cinzel', serif;
-    font-size: 36px;
-    letter-spacing: 3px;
+.game-heading {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 25px;
+  margin-bottom: 25px;
 }
 
-.detective-info {
-    text-align: right;
-    border-left: 2px solid var(--red);
-    padding-left: 20px;
+.game-heading h2,
+.panel h2 {
+  font: 700 26px Cinzel, serif;
+  margin: 5px 0 15px;
 }
 
-.detective-info span,
-.case-facts span {
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 2px;
+.detective-tag {
+  background: var(--panel2);
+  padding: 12px 18px;
+  border-left: 3px solid var(--red);
+  min-width: 140px;
 }
 
-.detective-info h3 {
-    margin-top: 8px;
-    color: var(--gold);
+.detective-tag small,
+.facts small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
 }
 
-/* PANELS */
+.detective-tag strong {
+  font-family: Cinzel, serif;
+}
 
 .panel {
-    background: linear-gradient(145deg, #14161d, #0e1015);
-    border: 1px solid var(--border);
-    padding: 30px;
-    margin-bottom: 25px;
-    position: relative;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  background: linear-gradient(145deg, var(--panel), #0e1016);
+  border: 1px solid var(--line);
+  padding: 25px;
+  margin: 18px 0;
+  box-shadow: 0 12px 35px #0003;
 }
 
-.panel::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 3px;
-    width: 65px;
-    background: var(--red);
+.panel p {
+  color: #c5c1c1;
+  line-height: 1.75;
 }
-
-.panel h2 {
-    font-family: 'Cinzel', serif;
-    font-size: 23px;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.panel > p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 20px;
-}
-
-/* CASE ARCHIVE */
 
 .case-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 15px;
-    margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 18px;
 }
 
-.case-list button {
-    min-height: 100px;
-    padding: 20px;
-    text-align: left;
-    color: white;
-    background: #1b1e26;
-    border: 1px solid #30333d;
-    cursor: pointer;
-    font-size: 13px;
-    transition: 0.3s;
+.case-choice {
+  background: #1a1d25;
+  border: 1px solid #393d48;
+  color: white;
+  padding: 15px;
+  text-align: left;
+  cursor: pointer;
+  min-height: 82px;
 }
 
-.case-list button:hover,
-.case-list button.active {
-    border-color: var(--red-light);
-    background: #291218;
-    box-shadow: 0 0 20px rgba(163,13,25,0.15);
+.case-choice:hover,
+.case-choice.active {
+  border-color: var(--bright);
+  background: #35131b;
 }
 
-/* CASE DETAILS */
-
-.case-heading,
-.section-heading,
-.progress-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 20px;
+.case-choice small {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 8px;
 }
 
 .status {
-    border: 1px solid var(--red);
-    color: #ff5c68;
-    padding: 7px 13px;
-    font-size: 10px;
-    letter-spacing: 2px;
+  color: var(--bright);
+  border: 1px solid var(--red);
+  padding: 7px 12px;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
-.case-image-container {
-    height: 350px;
-    overflow: hidden;
-    margin-bottom: 25px;
-    background: #08090c;
+.case-image {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  filter: grayscale(.45) brightness(.7);
+  margin: 12px 0 22px;
 }
 
-.case-image-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(50%) brightness(0.7);
-    transition: 0.5s;
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
 }
 
-.case-image-container:hover img {
-    filter: grayscale(0%) brightness(0.9);
-    transform: scale(1.04);
+.facts > div {
+  background: var(--panel2);
+  padding: 14px;
 }
 
-#caseDescription {
-    line-height: 2;
-    color: #c6c3c5;
-    font-size: 14px;
-    margin: 15px 0 25px;
+.facts strong {
+  font-size: 14px;
 }
 
-.panel h3 {
-    font-size: 14px;
-    letter-spacing: 2px;
-    color: var(--gold);
+.section-title {
+  margin-bottom: 12px;
 }
 
-.case-facts {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
+.section-title h2 {
+  margin-bottom: 0;
 }
 
-.case-facts p {
-    margin-top: 10px;
-    font-size: 13px;
+.section-title > strong {
+  color: var(--gold);
 }
 
-/* PROGRESS BAR */
-
-.progress-heading span,
-#evidenceCount,
-#interviewCount {
-    color: var(--red-light);
-    font-weight: 700;
-    font-size: 14px;
+.progress {
+  height: 7px;
+  background: #30323b;
+  margin: 18px 0 5px;
+  overflow: hidden;
 }
 
-.progress-track {
-    width: 100%;
-    height: 9px;
-    background: #292b32;
-    overflow: hidden;
-    margin: 15px 0;
+.progress div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--red), var(--bright));
+  transition: width .3s;
 }
 
-.progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #72000c, #ed2638);
-    box-shadow: 0 0 15px rgba(227,38,54,0.5);
-    transition: width 0.5s ease;
+.muted {
+  font-size: 12px;
+  color: var(--muted) !important;
 }
 
-#progressMessage {
-    font-size: 12px;
-    color: var(--muted);
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 13px;
+  margin-top: 18px;
 }
 
-/* EVIDENCE */
-
-.evidence-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 18px;
-    margin-top: 25px;
-}
-
-.evidence-card {
-    background: #191c23;
-    border: 1px solid #30333b;
-    overflow: hidden;
-    transition: 0.3s;
-    cursor: pointer;
-}
-
-.evidence-card:hover {
-    border-color: var(--red);
-    transform: translateY(-5px);
+.evidence-card,
+.witness-card {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  padding: 15px;
 }
 
 .evidence-card img {
-    width: 100%;
-    height: 155px;
-    object-fit: cover;
-    filter: grayscale(70%);
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  filter: grayscale(.55);
 }
 
-.evidence-card h3 {
-    padding: 15px 15px 5px;
-    color: var(--gold);
-}
-
-.evidence-card p {
-    padding: 8px 15px 18px;
-    color: #aaa;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.evidence-card button {
-    width: calc(100% - 30px);
-    margin: 0 15px 15px;
-    padding: 10px;
-    background: #292d36;
-    border: 1px solid #454955;
-    color: white;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.evidence-card button:hover {
-    background: var(--red);
-    border-color: var(--red);
-}
-
-.evidence-card.collected {
-    border-color: #7e3039;
-    background: #211519;
-}
-
-.evidence-card.collected button {
-    background: #3b2228;
-    color: #ff9299;
-}
-
-/* WITNESSES */
-
-.witness-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.witness-card {
-    background: #191c23;
-    border: 1px solid #30333b;
-    padding: 20px;
-    transition: 0.3s;
-}
-
-.witness-card:hover {
-    border-color: var(--red);
-}
-
+.evidence-card h3,
 .witness-card h3 {
-    font-family: 'Cinzel', serif;
-    font-size: 17px;
-    margin-bottom: 8px;
+  font: 600 16px Cinzel, serif;
 }
 
+.evidence-card p,
 .witness-card p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
-    margin: 10px 0;
+  font-size: 13px;
 }
 
+.evidence-card button,
 .witness-card button {
-    width: 100%;
-    background: transparent;
-    border: 1px solid var(--red);
-    color: white;
-    padding: 11px;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: 0.3s;
+  background: transparent;
+  color: white;
+  border: 1px solid #8d2938;
+  padding: 9px 12px;
+  cursor: pointer;
 }
 
+.evidence-card button:hover,
 .witness-card button:hover {
-    background: var(--red);
+  background: var(--red);
 }
 
-.interview-result,
-.analysis-result,
-.final-result {
-    margin-top: 20px;
-    padding: 20px;
-    background: #191c23;
-    border-left: 3px solid var(--red);
-    color: #d4d0d2;
-    line-height: 1.8;
-    font-size: 13px;
+.evidence-card button:disabled,
+.witness-card button:disabled {
+  opacity: .5;
+  cursor: default;
 }
 
-/* SUSPECTS */
-
-.suspect-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
-    margin: 25px 0;
+.result {
+  color: var(--gold) !important;
+  min-height: 8px;
 }
 
-.suspect-card {
-    padding: 22px;
-    background: #191c23;
-    border: 1px solid #30333b;
-    text-align: center;
-    cursor: pointer;
-    transition: 0.3s;
+.suspects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 18px 0;
 }
 
-.suspect-card:hover,
-.suspect-card.selected {
-    border-color: var(--red-light);
-    background: #2a151a;
-    box-shadow: 0 0 20px rgba(163,13,25,0.2);
+.suspect {
+  padding: 18px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  color: white;
+  text-align: left;
+  cursor: pointer;
 }
 
-.suspect-card h3 {
-    margin-bottom: 8px;
-    font-family: 'Cinzel', serif;
+.suspect.selected {
+  border-color: var(--bright);
+  background: #38121b;
 }
 
-.suspect-card p {
-    color: var(--muted);
-    font-size: 11px;
+.suspect span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
 }
 
-/* ACCUSATION */
-
-.accusation-panel {
-    border-color: #54232b;
-    background: linear-gradient(145deg, #1b1116, #101116);
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 20px 60px;
 }
 
-/* END SCREEN */
-
-.end-screen {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 40px 20px;
-    background:
-        radial-gradient(circle at center, rgba(130,0,15,0.2), transparent 60%),
-        #08090c;
+.end h1 {
+  font-size: clamp(35px, 7vw, 70px);
 }
 
-.end-content {
-    max-width: 700px;
-    animation: appear 1s ease;
+.end .panel {
+  max-width: 720px;
+  text-align: left;
 }
 
-.end-content h1 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(35px, 7vw, 65px);
-    margin-bottom: 25px;
+.end[hidden],
+.game[hidden] {
+  display: none !important;
 }
-
-.end-content > p {
-    color: var(--muted);
-    line-height: 1.8;
-}
-
-#caseExplanation {
-    padding: 25px;
-    margin-top: 25px;
-    background: #15171d;
-    border: 1px solid var(--border);
-    line-height: 2;
-    color: #ccc;
-    text-align: left;
-}
-
-/* FOOTER */
 
 footer {
-    padding: 25px;
-    text-align: center;
-    border-top: 1px solid var(--border);
-    color: #666;
-    font-size: 10px;
-    letter-spacing: 2px;
-    line-height: 2;
+  text-align: center;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 25px;
+  border-top: 1px solid #ffffff12;
 }
 
-/* ARABIC SUPPORT */
+footer span {
+  display: block;
+  margin-top: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 body[dir="rtl"] {
-    font-family: 'Inter', sans-serif;
+  font-family: Arial, sans-serif;
 }
 
-body[dir="rtl"] .game-header,
-body[dir="rtl"] .case-heading,
-body[dir="rtl"] .section-heading,
-body[dir="rtl"] .progress-heading {
-    direction: rtl;
+body[dir="rtl"] .case-choice,
+body[dir="rtl"] .suspect {
+  text-align: right;
 }
 
-body[dir="rtl"] .detective-info {
-    text-align: left;
-    border-left: none;
-    border-right: 2px solid var(--red);
-    padding-left: 0;
-    padding-right: 20px;
+body[dir="rtl"] .detective-tag {
+  border-left: 0;
+  border-right: 3px solid var(--red);
 }
 
-body[dir="rtl"] .case-list button {
-    text-align: right;
-}
+@media (max-width: 650px) {
+  .topbar {
+    padding: 0 5%;
+    height: 68px;
+  }
 
-/* ANIMATIONS */
+  .brand {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
+  .game {
+    width: 94%;
+    padding-top: 95px;
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+  .panel {
+    padding: 17px;
+  }
 
-/* SCROLLBAR */
+  .game-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 
-::-webkit-scrollbar {
-    width: 8px;
-}
+  .facts {
+    grid-template-columns: 1fr;
+  }
 
-::-webkit-scrollbar-track {
-    background: #08090c;
-}
+  .case-image {
+    height: 190px;
+  }
 
-::-webkit-scrollbar-thumb {
-    background: #6e101b;
-}
+  .intro h1 {
+    letter-spacing: 2px;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-    background: var(--red-light);
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 768px) {
-
-    .top-bar {
-        padding: 18px 5%;
-    }
-
-    .logo {
-        font-size: 14px;
-        letter-spacing: 2px;
-    }
-
-    .intro-content h1 {
-        font-size: 55px;
-    }
-
-    .game-screen {
-        width: 94%;
-        padding-top: 110px;
-    }
-
-    .game-header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .detective-info {
-        text-align: left;
-    }
-
-    .panel {
-        padding: 20px;
-    }
-
-    .case-image-container {
-        height: 230px;
-    }
-
-    .case-facts {
-        grid-template-columns: 1fr;
-    }
-
-    .case-heading,
-    .section-heading {
-        align-items: flex-start;
-    }
-}
-
-@media (max-width: 450px) {
-
-    .language-buttons {
-        gap: 5px;
-    }
-
-    .language-buttons button {
-        padding: 7px 9px;
-        font-size: 10px;
-    }
-
-    .intro-content h1 {
-        font-size: 43px;
-    }
-
-    .panel h2 {
-        font-size: 19px;
-    }
-
-    .main-button {
-        width: 100%;
-        padding: 14px;
-    }
+  .lead {
+    font-size: 14px;
+  }
 }
