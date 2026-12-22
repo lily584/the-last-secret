@@ -1,105 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Last Secret — Detective Files</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="grain"></div>
-  <header class="topbar">
-    <a class="brand" href="#" onclick="showHome();return false;"><span class="brand-mark">✦</span><span>THE LAST <b>SECRET</b></span></a>
-    <div class="top-right"><span class="status-dot"></span><span>DETECTIVE DATABASE</span><span class="top-divider"></span><span id="headerDetective">UNASSIGNED DETECTIVE</span></div>
-  </header>
-
-  <main>
-    <section id="welcomeScreen" class="screen welcome-screen">
-      <div class="welcome-copy">
-        <p class="eyebrow">CONFIDENTIAL · PRIVATE INVESTIGATION UNIT</p>
-        <h1>Every secret<br><em>leaves a trace.</em></h1>
-        <p class="lead">Twelve cases. Dozens of suspects. One truth hidden beneath every lie. Your investigation starts here.</p>
-        <div class="name-panel">
-          <label for="detectiveName">ENTER YOUR DETECTIVE NAME</label>
-          <div class="name-row"><input id="detectiveName" maxlength="24" placeholder="e.g. Alex Morgan" autocomplete="off"><button class="primary-btn" onclick="beginGame()">OPEN YOUR FILE <span>→</span></button></div>
-          <p class="micro">Your name will appear on every case report.</p>
-        </div>
-      </div>
-      <div class="welcome-visual">
-        <div class="visual-frame"><img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=1200&q=85" alt="Moody detective office"></div>
-        <div class="visual-stamp">CASE<br>FILES<br><b>001—012</b></div>
-        <div class="visual-caption">BLACKWOOD INVESTIGATION ARCHIVE <span>EST. 1987</span></div>
-      </div>
-      <div class="welcome-bottom"><span>01 / 12 CASES AVAILABLE</span><span>THE TRUTH IS IN THE DETAILS</span></div>
-    </section>
-
-    <section id="dashboardScreen" class="screen hidden">
-      <div class="section-heading">
-        <div><p class="eyebrow">PRIVATE INVESTIGATION UNIT</p><h2>Good evening, <em id="welcomeName">Detective</em>.</h2><p class="muted">Select an open file to begin your investigation.</p></div>
-        <div class="progress-card"><span>CASE PROGRESS</span><strong id="progressText">0 / 12</strong><div class="progress-track"><i id="progressBar"></i></div></div>
-      </div>
-      <div class="dashboard-layout">
-        <div class="case-grid" id="caseGrid"></div>
-        <aside class="archive-note"><div class="note-icon">✦</div><p class="eyebrow">FIELD NOTE</p><h3>Look closer.</h3><p>Question everyone. Examine everything. A confident story is not always a true one.</p><div class="note-line"></div><span>— CHIEF INSPECTOR</span></aside>
-      </div>
-    </section>
-
-    <section id="caseScreen" class="screen hidden">
-      <div class="case-topline"><button class="back-btn" onclick="showDashboard()">← ALL CASES</button><span id="caseNumber">CASE FILE #001</span><span class="classified">CLASSIFIED</span></div>
-      <div class="case-hero">
-        <img id="caseHeroImage" src="" alt="Case scene">
-        <div class="hero-shade"></div>
-        <div class="hero-content"><p class="eyebrow" id="caseType">MURDER INVESTIGATION</p><h1 id="caseTitle">The Last Secret</h1><p id="caseLocation" class="hero-location">Blackwood Mansion</p></div>
-        <div class="hero-photo-label">CRIME SCENE PHOTOGRAPH · EVIDENCE A</div>
-      </div>
-      <div class="case-intro"><div><p class="eyebrow">INCIDENT SUMMARY</p><p id="caseStory"></p></div><div class="objective"><span>YOUR OBJECTIVE</span><strong id="caseObjective">Identify the person responsible.</strong><small>Evidence collected: <b id="evidenceCount">0</b> / 5</small></div></div>
-
-      <div class="investigation-columns">
-        <section class="panel scene-panel">
-          <div class="panel-heading"><div><p class="eyebrow">01 · FIELD INVESTIGATION</p><h3>Examine the scene</h3></div><span class="panel-number">01</span></div>
-          <p class="muted small">Select each evidence photograph to inspect it.</p>
-          <div class="evidence-grid" id="evidenceGrid"></div>
-          <div class="evidence-log"><div class="log-title">▤ EVIDENCE LOG <span id="logCount">0 ITEMS</span></div><div id="evidenceLog" class="log-content">No evidence collected yet.</div></div>
-        </section>
-        <section class="panel suspect-panel">
-          <div class="panel-heading"><div><p class="eyebrow">02 · INTERVIEWS</p><h3>Question the suspects</h3></div><span class="panel-number">02</span></div>
-          <p class="muted small">Listen carefully. Contradictions matter.</p>
-          <div class="suspect-list" id="suspectList"></div>
-          <div class="interview-box"><div class="interview-label"><span class="record-dot"></span> INTERROGATION TRANSCRIPT</div><div id="interviewContent">Select a suspect to begin questioning.</div></div>
-        </section>
-      </div>
-
-      <section class="panel accusation-panel">
-        <div class="panel-heading"><div><p class="eyebrow">03 · FINAL DEDUCTION</p><h3>Submit your conclusion</h3></div><span class="panel-number">03</span></div>
-        <p class="muted small">Review the evidence and choose the person you believe is responsible.</p>
-        <div class="accusation-row"><label for="accusedSelect">I ACCUSE</label><select id="accusedSelect"><option value="">Choose a suspect…</option></select><button class="primary-btn" onclick="submitAccusation()">SUBMIT ACCUSATION <span>→</span></button></div>
-        <p id="accusationHint" class="micro">Collect at least 3 pieces of evidence before submitting.</p>
-      </section>
-    </section>
-
-    <section id="reportScreen" class="screen hidden">
-      <div class="report-wrap">
-        <div class="report-top"><span>BLACKWOOD INVESTIGATION ARCHIVE</span><span id="reportCaseNo">CASE #001</span></div>
-        <div class="report-seal">✦</div>
-        <p class="eyebrow">OFFICIAL INVESTIGATION REPORT</p>
-        <h1 id="reportTitle">CASE <em>CLOSED</em></h1>
-        <div id="reportVerdict" class="verdict"></div>
-        <p id="reportText" class="report-text"></p>
-        <div class="report-details"><div><span>DETECTIVE</span><b id="reportDetective"></b></div><div><span>CASE</span><b id="reportCaseName"></b></div><div><span>EVIDENCE</span><b id="reportEvidence"></b></div></div>
-        <div class="truth-box"><p class="eyebrow">THE TRUTH</p><h3 id="truthHeading"></h3><p id="truthText"></p></div>
-        <div class="report-actions"><button class="primary-btn" id="nextCaseBtn" onclick="nextCase()">NEXT CASE →</button><button class="secondary-btn" onclick="showDashboard()">RETURN TO CASE FILES</button></div>
-      </div>
-    </section>
-  </main>
-
-  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" onclick="closeModal()">×</button><p class="eyebrow">EVIDENCE DETAIL</p><div id="modalImageWrap"><img id="modalImage" src="" alt=""></div><h2 id="modalTitle"></h2><p id="modalText"></p><button class="secondary-btn" onclick="closeModal()">CLOSE FILE</button></div></div>
-  <footer><span>THE LAST SECRET © 2026</span><span>FICTIONAL DETECTIVE GAME · ALL CASES ARE FICTIONAL</span><span>CONFIDENTIAL ARCHIVE</span></footer>
-  <script src="script.js"></script>
-</body>
-</html>
-
-
-        
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE LAST SECRET — Version 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="#" id="home">✦ THE LAST SECRET <small>CLASSIFIED CASE ARCHIVE</small></a><div class="right"><span>● SECURE ARCHIVE</span><button id="lang">العربية</button></div></header>
+<main>
+<section id="intro" class="screen intro">
+ <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/YPurG3WT8xI?autoplay=1&mute=1&controls=0&loop=1&playlist=YPurG3WT8xI&modestbranding=1" title="Crime scene atmosphere" allow="autoplay; encrypted-media"></iframe></div><div class="shade"></div>
+ <div class="introbox"><p class="eyebrow" data-en="CLASSIFIED INVESTIGATION ARCHIVE · EST. 1998" data-ar="أرشيف التحقيقات السرية · منذ 1998">CLASSIFIED INVESTIGATION ARCHIVE · EST. 1998</p>
+ <h1>THE LAST<br><em>SECRET</em></h1><p data-en="Every crime leaves a trace. Every witness hides a detail. Every answer opens another door." data-ar="كل جريمة تترك أثراً. كل شاهد يخفي تفصيلاً. وكل إجابة تفتح باباً جديداً.">Every crime leaves a trace. Every witness hides a detail. Every answer opens another door.</p>
+ <label data-en="DETECTIVE NAME" data-ar="اسم المحقق">DETECTIVE NAME</label><input id="name" placeholder="Enter your name...">
+ <button id="enter" class="primary" data-en="ENTER THE ARCHIVE" data-ar="ادخل إلى الأرشيف">ENTER THE ARCHIVE　↗</button>
+ <small data-en="FICTIONAL CASES · DISTURBING THEMES · DISCRETION ADVISED" data-ar="قضايا خيالية · أجواء غامضة · يُنصح بالحذر">FICTIONAL CASES · DISTURBING THEMES · DISCRETION ADVISED</small></div>
+</section>
+<section id="dashboard" class="screen hidden"><div class="heading"><div><p class="eyebrow" data-en="THE ARCHIVE / ACTIVE FILES" data-ar="الأرشيف / الملفات النشطة">THE ARCHIVE / ACTIVE FILES</p><h2><span data-en="WELCOME BACK," data-ar="مرحباً بعودتك،">WELCOME BACK,</span> <em id="who">DETECTIVE</em></h2></div><b>12 <small data-en="OPEN FILES" data-ar="ملفات مفتوحة">OPEN FILES</small></b></div><div id="cards" class="cards"></div></section>
+<section id="case" class="screen hidden"><div class="toolbar"><button id="back">← <span data-en="BACK TO ARCHIVE" data-ar="العودة للأرشيف">BACK TO ARCHIVE</span></button><span id="fileid"></span></div><div id="hero" class="hero"><div><p id="kind" class="eyebrow"></p><h2 id="title"></h2><p id="subtitle"></p></div></div><div id="meta" class="meta"></div><nav id="tabs"></nav><div class="layout"><article id="content" class="panel"></article><aside class="panel side"><h3 data-en="CASE PROGRESS" data-ar="تقدم القضية">CASE PROGRESS</h3><div class="track"><i id="bar"></i></div><p id="percent">0%</p><h3 data-en="EVIDENCE BOARD" data-ar="لوحة الأدلة">EVIDENCE BOARD</h3><div id="board"></div><button id="report" disabled data-en="PREPARE FINAL REPORT" data-ar="إعداد التقرير النهائي">PREPARE FINAL REPORT</button></aside></div></section>
+<section id="end" class="screen hidden"><div class="panel report"><p class="eyebrow">ARCHIVE / FINAL REPORT</p><h2 data-en="CASE REVIEW" data-ar="مراجعة القضية">CASE REVIEW</h2><div id="result"></div><button id="again" class="primary" data-en="RETURN TO ARCHIVE" data-ar="العودة للأرشيف">RETURN TO ARCHIVE</button></div></section>
+</main><div id="modal" class="modal hidden"><div class="modalbox"><button id="close">×</button><p class="eyebrow">EVIDENCE EXAMINATION</p><h2 id="mt"></h2><img id="mi"><p id="md"></p><button id="collect" class="primary">ADD TO EVIDENCE BOARD</button></div></div>
+<footer>THE LAST SECRET © 2026 <span>FICTIONAL INVESTIGATIONS · ALL FILES SEALED</span></footer><script src="script.js"></script></body></html>
