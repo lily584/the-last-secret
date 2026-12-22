@@ -1,249 +1,95 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE LAST SECRET | Crime Investigation</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE LAST SECRET | Crime Investigation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="The Last Secret">THE LAST <span>SECRET</span></a>
+    <div class="language">
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+    </div>
+  </header>
 
-    <!-- BACKGROUND EFFECTS -->
-    <div class="background-overlay"></div>
-
-    <!-- LANGUAGE BUTTONS -->
-    <header class="top-bar">
-        <div class="logo">THE LAST SECRET</div>
-
-        <div class="language-buttons">
-            <button onclick="setLanguage('en')">ENGLISH</button>
-            <button onclick="setLanguage('ar')">العربية</button>
-        </div>
-    </header>
-
-    <!-- INTRO SCREEN -->
-    <section id="introScreen" class="screen intro-screen">
-
-        <div class="video-background">
-            <iframe
-                src="https://www.youtube.com/embed/YPurG3WT8xI?autoplay=1&mute=1&loop=1&playlist=YPurG3WT8xI"
-                title="Crime Investigation Background"
-                frameborder="0"
-                allow="autoplay; encrypted-media"
-                allowfullscreen>
-            </iframe>
-        </div>
-
-        <div class="intro-content">
-            <p class="small-title">EVERY CRIME HAS A STORY</p>
-
-            <h1>THE LAST<br><span>SECRET</span></h1>
-
-            <p class="intro-description">
-                Twelve cases. Countless secrets. One detective.
-                Can you discover the truth before it's too late?
-            </p>
-
-            <input
-                type="text"
-                id="detectiveName"
-                placeholder="Enter your detective name..."
-            >
-
-            <button id="startButton" class="main-button">
-                ENTER THE INVESTIGATION
-            </button>
-
-            <p class="warning-text">
-                WARNING: Some secrets should never be uncovered.
-            </p>
-        </div>
+  <main>
+    <section id="introScreen" class="screen intro">
+      <div class="video-wrap" aria-hidden="true">
+        <iframe src="https://www.youtube-nocookie.com/embed/ScMzIvxBSi4?autoplay=1&mute=1&controls=0&loop=1&playlist=ScMzIvxBSi4"
+          title="Atmospheric background video" allow="autoplay; encrypted-media" tabindex="-1"></iframe>
+      </div>
+      <div class="intro-shade"></div>
+      <div class="intro-content">
+        <p class="eyebrow" data-i18n="eyebrow">EVERY CRIME HAS A STORY</p>
+        <h1>THE LAST<br><span>SECRET</span></h1>
+        <p class="lead" data-i18n="lead">Twelve cases. Countless secrets. One detective.<br>Can you uncover the truth?</p>
+        <label class="sr-only" for="detectiveName" data-i18n="nameLabel">Detective name</label>
+        <input id="detectiveName" maxlength="28" autocomplete="off" placeholder="Enter your detective name...">
+        <button id="startButton" class="primary" type="button" data-i18n="start">ENTER THE INVESTIGATION</button>
+        <p class="warning" data-i18n="warning">WARNING: Every clue matters. Every lie leaves a trace.</p>
+      </div>
     </section>
 
-    <!-- GAME SCREEN -->
-    <section id="gameScreen" class="screen game-screen" style="display:none;">
-
-        <div class="game-header">
-            <div>
-                <p class="small-title">CONFIDENTIAL INVESTIGATION</p>
-                <h1 id="gameTitle">CASE FILE</h1>
-            </div>
-
-            <div class="detective-info">
-                <span>DETECTIVE</span>
-                <h3 id="playerName">Detective</h3>
-            </div>
+    <section id="gameScreen" class="screen game" hidden>
+      <div class="game-heading">
+        <div><p class="eyebrow" data-i18n="confidential">CONFIDENTIAL INVESTIGATION</p><h2 data-i18n="archive">CASE ARCHIVE</h2></div>
+        <div class="detective-tag"><small data-i18n="detective">DETECTIVE</small><strong id="playerName">Detective</strong></div>
+      </div>
+      <section class="panel">
+        <p data-i18n="chooseCase">Choose a case file to investigate.</p>
+        <div id="caseList" class="case-list"></div>
+      </section>
+      <section class="panel case-panel">
+        <div class="case-top"><div><p class="eyebrow" data-i18n="activeCase">ACTIVE CASE</p><h2 id="caseName">Case name</h2></div><span id="caseStatus" class="status">OPEN</span></div>
+        <img id="caseImage" class="case-image" src="" alt="Case atmosphere">
+        <h3 data-i18n="background">CASE BACKGROUND</h3>
+        <p id="caseDescription"></p>
+        <div class="facts">
+          <div><small data-i18n="location">LOCATION</small><strong id="caseLocation"></strong></div>
+          <div><small data-i18n="date">DATE</small><strong id="caseDate"></strong></div>
+          <div><small data-i18n="difficulty">DIFFICULTY</small><strong id="caseDifficulty"></strong></div>
         </div>
-
-        <!-- CASE SELECTION -->
-        <section class="panel">
-            <h2>CASE ARCHIVE</h2>
-            <p>Select a case to begin your investigation.</p>
-
-            <div id="caseList" class="case-list"></div>
-        </section>
-
-        <!-- CASE DETAILS -->
-        <section id="caseDetails" class="panel">
-            <div class="case-heading">
-                <div>
-                    <p class="small-title">ACTIVE CASE</p>
-                    <h2 id="caseName">The Mystery</h2>
-                </div>
-
-                <span id="caseStatus" class="status">OPEN</span>
-            </div>
-
-            <div class="case-image-container">
-                <img
-                    id="caseImage"
-                    src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23"
-                    alt="Crime scene"
-                >
-            </div>
-
-            <h3>CASE BACKGROUND</h3>
-            <p id="caseDescription">
-                The investigation details will appear here.
-            </p>
-
-            <div class="case-facts">
-                <div>
-                    <span>LOCATION</span>
-                    <p id="caseLocation">Unknown</p>
-                </div>
-
-                <div>
-                    <span>DATE</span>
-                    <p id="caseDate">Unknown</p>
-                </div>
-
-                <div>
-                    <span>DIFFICULTY</span>
-                    <p id="caseDifficulty">Unknown</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- INVESTIGATION PROGRESS -->
-        <section class="panel">
-            <div class="progress-heading">
-                <h2>INVESTIGATION PROGRESS</h2>
-                <span id="progressText">0%</span>
-            </div>
-
-            <div class="progress-track">
-                <div id="progressBar" class="progress-fill"></div>
-            </div>
-
-            <p id="progressMessage">
-                Collect evidence and question witnesses to uncover the truth.
-            </p>
-        </section>
-
-        <!-- EVIDENCE BOARD -->
-        <section class="panel">
-            <div class="section-heading">
-                <div>
-                    <p class="small-title">FORENSIC DEPARTMENT</p>
-                    <h2>EVIDENCE BOARD</h2>
-                </div>
-
-                <span id="evidenceCount">0 / 5</span>
-            </div>
-
-            <p>
-                Examine every clue carefully. Small details can reveal
-                important information.
-            </p>
-
-            <div id="evidenceList" class="evidence-grid"></div>
-        </section>
-
-        <!-- WITNESS INTERVIEWS -->
-        <section class="panel">
-            <div class="section-heading">
-                <div>
-                    <p class="small-title">WITNESS STATEMENTS</p>
-                    <h2>INTERROGATION ROOM</h2>
-                </div>
-
-                <span id="interviewCount">0 / 3</span>
-            </div>
-
-            <div id="witnessList" class="witness-grid"></div>
-
-            <div id="interviewResult" class="interview-result"></div>
-        </section>
-
-        <!-- ANALYSIS -->
-        <section class="panel">
-            <p class="small-title">DETECTIVE'S DESK</p>
-            <h2>ANALYZE THE EVIDENCE</h2>
-
-            <p>
-                Review the evidence and witness statements before making
-                your final decision.
-            </p>
-
-            <button id="analyzeButton" class="main-button">
-                ANALYZE THE CASE
-            </button>
-
-            <div id="analysisResult" class="analysis-result"></div>
-        </section>
-
-        <!-- FINAL ACCUSATION -->
-        <section class="panel accusation-panel">
-            <p class="small-title">FINAL DECISION</p>
-            <h2>WHO IS RESPONSIBLE?</h2>
-
-            <p>
-                Choose carefully. An incorrect accusation could allow
-                the real criminal to escape.
-            </p>
-
-            <div id="suspectList" class="suspect-grid"></div>
-
-            <button id="accuseButton" class="main-button">
-                SUBMIT FINAL ACCUSATION
-            </button>
-
-            <div id="finalResult" class="final-result"></div>
-        </section>
-
+      </section>
+      <section class="panel">
+        <div class="section-title"><div><p class="eyebrow" data-i18n="forensics">FORENSIC DEPARTMENT</p><h2 data-i18n="evidence">EVIDENCE BOARD</h2></div><strong id="evidenceCount">0 / 5</strong></div>
+        <div class="progress"><div id="progressBar"></div></div><p id="progressText" class="muted">0% complete</p>
+        <div id="evidenceList" class="cards"></div>
+      </section>
+      <section class="panel">
+        <div class="section-title"><div><p class="eyebrow" data-i18n="witnessesLabel">WITNESS STATEMENTS</p><h2 data-i18n="interrogation">INTERROGATION ROOM</h2></div><strong id="interviewCount">0 / 3</strong></div>
+        <div id="witnessList" class="cards"></div>
+        <p id="interviewResult" class="result" aria-live="polite"></p>
+      </section>
+      <section class="panel">
+        <p class="eyebrow" data-i18n="detectiveDesk">DETECTIVE'S DESK</p><h2 data-i18n="analysis">ANALYZE THE EVIDENCE</h2>
+        <p data-i18n="analysisHint">Collect all five clues and interview all three witnesses to unlock your analysis.</p>
+        <button id="analyzeButton" class="primary" type="button" data-i18n="analyze">ANALYZE THE CASE</button>
+        <p id="analysisResult" class="result" aria-live="polite"></p>
+      </section>
+      <section class="panel">
+        <p class="eyebrow" data-i18n="finalDecision">FINAL DECISION</p><h2 data-i18n="accusation">WHO IS RESPONSIBLE?</h2>
+        <p data-i18n="accusationHint">Review your findings, then select one suspect.</p>
+        <div id="suspectList" class="suspects"></div>
+        <button id="accuseButton" class="primary" type="button" data-i18n="submit">SUBMIT FINAL ACCUSATION</button>
+        <p id="finalResult" class="result" aria-live="polite"></p>
+      </section>
     </section>
 
-    <!-- END SCREEN -->
-    <section id="endScreen" class="screen end-screen" style="display:none;">
-
-        <div class="end-content">
-            <p class="small-title">INVESTIGATION CLOSED</p>
-
-            <h1 id="endTitle">THE TRUTH IS REVEALED</h1>
-
-            <p id="endMessage">
-                Every secret eventually comes to light.
-            </p>
-
-            <div id="caseExplanation"></div>
-
-            <button id="nextCaseButton" class="main-button">
-                RETURN TO CASE ARCHIVE
-            </button>
-        </div>
-
+    <section id="endScreen" class="screen end" hidden>
+      <p class="eyebrow" data-i18n="closed">INVESTIGATION CLOSED</p>
+      <h1 id="endTitle">THE TRUTH IS REVEALED</h1>
+      <p id="endMessage"></p>
+      <div id="caseExplanation" class="panel"></div>
+      <button id="nextCaseButton" class="primary" type="button" data-i18n="return">RETURN TO CASE ARCHIVE</button>
     </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <p>THE LAST SECRET © 2026</p>
-        <p>EVERY CLUE MATTERS. EVERY LIE LEAVES A TRACE.</p>
-    </footer>
-
-    <script src="script.js"></script>
-
+  </main>
+  <footer>THE LAST SECRET © 2026 <span data-i18n="footer">THE TRUTH IS HIDDEN IN THE DETAILS.</span></footer>
 </body>
 </html>
+
+ 
