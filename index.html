@@ -1,95 +1,102 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>THE LAST SECRET | Crime Investigation</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Secret — The Dark Files</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="grain"></div>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="The Last Secret">THE LAST <span>SECRET</span></a>
-    <div class="language">
-      <button type="button" class="lang-btn active" data-lang="en">EN</button>
-      <button type="button" class="lang-btn" data-lang="ar">العربية</button>
-    </div>
-  </header>
-
-  <main>
-    <section id="introScreen" class="screen intro">
-      <div class="video-wrap" aria-hidden="true">
-        <iframe src="https://www.youtube-nocookie.com/embed/ScMzIvxBSi4?autoplay=1&mute=1&controls=0&loop=1&playlist=ScMzIvxBSi4"
-          title="Atmospheric background video" allow="autoplay; encrypted-media" tabindex="-1"></iframe>
-      </div>
-      <div class="intro-shade"></div>
-      <div class="intro-content">
-        <p class="eyebrow" data-i18n="eyebrow">EVERY CRIME HAS A STORY</p>
-        <h1>THE LAST<br><span>SECRET</span></h1>
-        <p class="lead" data-i18n="lead">Twelve cases. Countless secrets. One detective.<br>Can you uncover the truth?</p>
-        <label class="sr-only" for="detectiveName" data-i18n="nameLabel">Detective name</label>
-        <input id="detectiveName" maxlength="28" autocomplete="off" placeholder="Enter your detective name...">
-        <button id="startButton" class="primary" type="button" data-i18n="start">ENTER THE INVESTIGATION</button>
-        <p class="warning" data-i18n="warning">WARNING: Every clue matters. Every lie leaves a trace.</p>
-      </div>
-    </section>
-
-    <section id="gameScreen" class="screen game" hidden>
-      <div class="game-heading">
-        <div><p class="eyebrow" data-i18n="confidential">CONFIDENTIAL INVESTIGATION</p><h2 data-i18n="archive">CASE ARCHIVE</h2></div>
-        <div class="detective-tag"><small data-i18n="detective">DETECTIVE</small><strong id="playerName">Detective</strong></div>
-      </div>
-      <section class="panel">
-        <p data-i18n="chooseCase">Choose a case file to investigate.</p>
-        <div id="caseList" class="case-list"></div>
-      </section>
-      <section class="panel case-panel">
-        <div class="case-top"><div><p class="eyebrow" data-i18n="activeCase">ACTIVE CASE</p><h2 id="caseName">Case name</h2></div><span id="caseStatus" class="status">OPEN</span></div>
-        <img id="caseImage" class="case-image" src="" alt="Case atmosphere">
-        <h3 data-i18n="background">CASE BACKGROUND</h3>
-        <p id="caseDescription"></p>
-        <div class="facts">
-          <div><small data-i18n="location">LOCATION</small><strong id="caseLocation"></strong></div>
-          <div><small data-i18n="date">DATE</small><strong id="caseDate"></strong></div>
-          <div><small data-i18n="difficulty">DIFFICULTY</small><strong id="caseDifficulty"></strong></div>
-        </div>
-      </section>
-      <section class="panel">
-        <div class="section-title"><div><p class="eyebrow" data-i18n="forensics">FORENSIC DEPARTMENT</p><h2 data-i18n="evidence">EVIDENCE BOARD</h2></div><strong id="evidenceCount">0 / 5</strong></div>
-        <div class="progress"><div id="progressBar"></div></div><p id="progressText" class="muted">0% complete</p>
-        <div id="evidenceList" class="cards"></div>
-      </section>
-      <section class="panel">
-        <div class="section-title"><div><p class="eyebrow" data-i18n="witnessesLabel">WITNESS STATEMENTS</p><h2 data-i18n="interrogation">INTERROGATION ROOM</h2></div><strong id="interviewCount">0 / 3</strong></div>
-        <div id="witnessList" class="cards"></div>
-        <p id="interviewResult" class="result" aria-live="polite"></p>
-      </section>
-      <section class="panel">
-        <p class="eyebrow" data-i18n="detectiveDesk">DETECTIVE'S DESK</p><h2 data-i18n="analysis">ANALYZE THE EVIDENCE</h2>
-        <p data-i18n="analysisHint">Collect all five clues and interview all three witnesses to unlock your analysis.</p>
-        <button id="analyzeButton" class="primary" type="button" data-i18n="analyze">ANALYZE THE CASE</button>
-        <p id="analysisResult" class="result" aria-live="polite"></p>
-      </section>
-      <section class="panel">
-        <p class="eyebrow" data-i18n="finalDecision">FINAL DECISION</p><h2 data-i18n="accusation">WHO IS RESPONSIBLE?</h2>
-        <p data-i18n="accusationHint">Review your findings, then select one suspect.</p>
-        <div id="suspectList" class="suspects"></div>
-        <button id="accuseButton" class="primary" type="button" data-i18n="submit">SUBMIT FINAL ACCUSATION</button>
-        <p id="finalResult" class="result" aria-live="polite"></p>
-      </section>
-    </section>
-
-    <section id="endScreen" class="screen end" hidden>
-      <p class="eyebrow" data-i18n="closed">INVESTIGATION CLOSED</p>
-      <h1 id="endTitle">THE TRUTH IS REVEALED</h1>
-      <p id="endMessage"></p>
-      <div id="caseExplanation" class="panel"></div>
-      <button id="nextCaseButton" class="primary" type="button" data-i18n="return">RETURN TO CASE ARCHIVE</button>
-    </section>
-  </main>
-  <footer>THE LAST SECRET © 2026 <span data-i18n="footer">THE TRUTH IS HIDDEN IN THE DETAILS.</span></footer>
+<div id="app">
+<section id="screen-intro" class="screen active">
+<div class="intro-video-wrap">
+<video id="introVideo" muted playsinline preload="auto">
+<source src="assets/videos/intro.mp4" type="video/mp4">
+</video>
+</div>
+<div class="intro-overlay">
+<img class="logo" src="assets/images/case-cover.jpg" alt="The Last Secret">
+<p class="tagline" id="introTagline">The Dark Files</p>
+<button id="btnSkipIntro" class="btn primary">Start</button>
+</div>
+</section>
+<section id="screen-language" class="screen">
+<div class="panel">
+<h1>Choose language</h1>
+<div class="row">
+<button class="btn primary" data-lang="en">English</button>
+<button class="btn primary" data-lang="ar">العربية</button>
+</div>
+</div>
+</section>
+<section id="screen-login" class="screen">
+<div class="panel">
+<h1 id="loginTitle">Detective Name</h1>
+<p id="loginHint">
+Enter your detective name.</p>
+<input id="detectiveName" class="input" type="text" placeholder="Lily">
+<button id="btnStart" class="btn primary">Start Investigation</button>
+</div>
+</section>
+<section id="screen-dashboard" class="screen">
+<div class="panel">
+<h1 id="dashboardTitle">The Dark Files</h1>
+<p id="dashboardSubtitle"></p>
+<div class="row">
+<button id="btnCases" class="btn primary">Cases</button>
+<button id="btnSettings" class="btn">Settings</button>
+</div>
+</div>
+</section>
+<section id="screen-cases" class="screen">
+<div class="panel">
+<h1 id="casesTitle">Cases</h1>
+<div id="casesList" class="list"></div>
+<button id="btnBackToDashboard" class="btn">Back</button>
+</div>
+</section>
+<section id="screen-case" class="screen">
+<div class="panel">
+<h1 id="caseTitle">Case Title</h1>
+<p id="caseMeta"></p>
+<div class="media-grid" id="caseMedia"></div>
+<div class="section">
+<h2>Evidence</h2><div id="caseEvidence"></div>
+</div>
+<div class="section">
+<h2>Suspects</h2>
+<div id="caseSuspects" class="cards"></div>
+</div>
+<div class="section"><h2>WhatsApp</h2>
+<div id="caseWhatsApp" class="chat"></div>
+</div>
+<div class="section">
+<h2>Calls</h2>
+<div id="caseCalls" class="calls"></div>
+</div>
+<div class="section">
+<h2>Accuse</h2>
+<div class="row">
+<select id="accuseSelect" class="input"></select>
+<button id="btnAccuse" class="btn danger">Accuse</button>
+</div>
+<p id="accuseFeedback"></p>
+</div>
+<button id="btnBackToCases" class="btn">Back to cases</button> </div>
+</section>
+<section id="screen-settings" class="screen">
+<div class="panel">
+<h1>Settings</h1>
+<div class="row">
+<button class="btn" data-lang="en">English</button>
+<button class="btn" data-lang="ar">العربية</button>
+</div>
+<div class="row">
+<button id="btnReset" class="btn">Reset progress</button>
+</div>
+<button id="btnBackToDashboard2" class="btn">Back</button>
+</div>
+</section>
+</div>
+<script src="script.js"></script>
 </body>
 </html>
-
- 
